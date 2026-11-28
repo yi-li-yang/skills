@@ -121,6 +121,19 @@ class Manifests(unittest.TestCase):
         versions = {plugin["version"], market["metadata"]["version"], market["plugins"][0]["version"]}
         self.assertEqual(len(versions), 1, f"versions differ: {versions}")
 
+    def test_descriptions_do_not_list_skills(self):
+        """A description that lists the skills grows with each new skill and goes stale when one is renamed.
+        It passed Claude Code's 500-character limit that way once, so it says what the plugin is for instead."""
+        plugin = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        market = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        descriptions = {"plugin.json": plugin["description"], "marketplace": market["metadata"]["description"]}
+        descriptions.update((f"marketplace {p['name']}", p["description"]) for p in market["plugins"])
+        for where, description in descriptions.items():
+            with self.subTest(manifest=where):
+                self.assertLessEqual(len(description), 500, "Claude Code's limit")
+                for folder in skill_folders():
+                    self.assertNotIn(folder.name, description)
+
 
 if __name__ == "__main__":
     unittest.main()
