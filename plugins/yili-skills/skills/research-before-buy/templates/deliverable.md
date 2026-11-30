@@ -16,7 +16,8 @@ The brief teaches first, then decides.
   will shop in, that find options passing the rules of thumb and leave out the
   ones that do not. Use the trade's words, because a seller's words lead to its
   marketing.
-- **The call:** what to buy or do, and where and when, if that is in scope.
+- **The call:** what to buy or do, and where and when, if that is in scope, with
+  the link to each option at its seller.
 - **Why:** the reasoning in a few sentences: what kind of decision this is, the
   need, how the rules of thumb apply to this person's use and limits, and why
   this option over the others. Give branches where an unknown splits the answer.
@@ -27,7 +28,8 @@ The brief teaches first, then decides.
   or watch after buying, with dates.
 - **Stop here:** what good enough is, and the cue to buy. When the call waits on
   a price or a date, the cue to buy is a rule that someone else can check later:
-  the finalists and routes in order of preference; for each, the net price
+  the finalists and routes in order of preference, each with its link; for each,
+  the net price
   before money back at which it becomes the call (what the route costs after
   delivery and the discounts the page states, with money back shown apart), and
   why that price (its price history, its usual sale price, or its worth against
@@ -39,8 +41,9 @@ The brief teaches first, then decides.
 
 Scannable, with headers that fit the type: the need as you understood it; the
 job and the alternatives; the field and where the knee sits; quality markers and
-where the money goes; decision prices (seller, price, currency and tax, delivery,
-stock, when, how and where read); routes and timing; the product cycle; real
-improvements and hype; what insiders know; how much each source was trusted; the
+where the money goes; decision prices (seller, the link to the page, price,
+currency and tax, delivery, stock, when, how and where read); routes and timing;
+the product cycle; real improvements and hype; what insiders know; each source,
+with its link, and how much it was trusted; the
 candidates; and the gaps: what is well evidenced, what is thin, and what was
 assumed or not found.
