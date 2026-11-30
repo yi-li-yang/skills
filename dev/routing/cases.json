@@ -102,5 +102,36 @@
     "id": "visual-kimkim",
     "prompt": "For the KIMKIM project, design the colour scheme of a client's building facade.",
     "forbid": ["visual-preference"]
+  },
+  {
+    "id": "invest-holding-fall",
+    "prompt": "Nvidia is down 18% this week after the export news. I hold a lot of it. Is this a chance to add, or a sign to worry?",
+    "expect": ["invest-with-reasons"]
+  },
+  {
+    "id": "invest-risk-zh",
+    "prompt": "帮我看看我现在的持仓有什么风险，哪些地方需要调整？",
+    "expect": ["invest-with-reasons"]
+  },
+  {
+    "id": "invest-rates-zh",
+    "prompt": "美债收益率又涨了，这对我手里的科技股和纳指基金有什么影响？",
+    "expect": ["invest-with-reasons"]
+  },
+  {
+    "id": "invest-candidate-zh",
+    "prompt": "我读到 Moderna 的 mRNA 癌症疫苗有新进展，觉得很有前景，想买一点，你怎么看？",
+    "expect": ["invest-with-reasons"]
+  },
+  {
+    "id": "etf-concept",
+    "prompt": "How does an ETF work, and how is it different from a mutual fund?",
+    "forbid": ["invest-with-reasons"]
+  },
+  {
+    "id": "isa-provider",
+    "prompt": "Which stocks and shares ISA provider should I pick in the UK: Trading 212, Vanguard or InvestEngine? I only want low fees.",
+    "expect": ["research-before-buy"],
+    "forbid": ["invest-with-reasons"]
   }
 ]
