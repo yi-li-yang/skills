@@ -7,7 +7,7 @@ description: >-
 # Research Before Buy
 
 **Takes:** what the person wants to buy, which provider or plan to pick, or where and when to buy something already chosen, and whatever is known about their use, their limits and how they decide.
-**Returns:** a short brief that first teaches how the trade chooses in this category, as a few rules of thumb with their reasons and the search keywords that find what passes them, then gives the call (what to buy, and where, when and on which terms) and explains it by those rules, with the tradeoff it carries; then a research report as the evidence.
+**Returns:** a short brief that first teaches how the trade chooses in this category, as a few rules of thumb with their reasons and the search keywords that find what passes them, then gives the call (what to buy, and where, when and on which terms) and explains it by those rules, with the tradeoff it carries; then a research report as the evidence. Each fact that could change the call comes with the link to the page it was read on.
 
 A question in italics below may be one that another of your skills answers. When you reach it and it matters, check whether one does and use its answer; if none does, answer it yourself.
 
@@ -29,7 +29,7 @@ Roughly in this order. Research often changes an earlier answer.
 
 5. **What should they buy?** Two or three options, each tied to a use and the tradeoff it carries; more than one item can be the answer. When an unknown splits the answer (runs hot or cold, small room or large), give each branch instead of asking first, unless a wrong guess would be costly to undo.
 
-6. **Where, when, and for what in the end?** Read decision prices live, as close to what the person will see at checkout as you can, and say when you could not. Then the net price of each route, whether to pay now or later, and whether another place is much cheaper once the cost of getting it is counted (`references/acquisition.md`). A price can change what to buy, and then the cue to buy is the rule in `templates/deliverable.md`. Someone has usually done this hunt already, so read them first, weighed by who is paid. When the route depends on what the person holds, ask *how does this person decide here, and what do they already hold?*
+6. **Where, when, and for what in the end?** Read decision prices live, on the seller's page in a browser, as close to what the person will see at checkout as you can, and say when you could not. Then the net price of each route, whether to pay now or later, and whether another place is much cheaper once the cost of getting it is counted (`references/acquisition.md`). A price can change what to buy, and then the cue to buy is the rule in `templates/deliverable.md`. Someone has usually done this hunt already, so read them first, weighed by who is paid. When the route depends on what the person holds, ask *how does this person decide here, and what do they already hold?*
 
 7. **Is it finished?** Say what could still change the call, or that nothing can; ask whether merely fine would be fine; check it is comfortably affordable. When the decision is expensive or hard to undo, ask *how could this call fail?* Give anything to claim or watch after buying, with its date.
 
@@ -40,3 +40,5 @@ Regulated, high-consequence decisions (mortgages, large loans, investments, heal
 ## Output
 
 A brief the person can act on, then a research report as the evidence (`templates/deliverable.md`). The brief teaches how the trade chooses first, with its search keywords, then gives the call. Scan wide, hand back little, and scale both parts to the decision.
+
+Give the link to the page behind each fact that could change the call: the options, their prices and the sources. Open each of those pages yourself before you give its link, and open a seller's page in a browser, because its price and stock often load only there. A search snippet is only a lead, and the page it points to can show another price, variant or claim, so a link that you did not open can contradict your own answer. A fact that only maps the field cannot change the call, so a search snippet is enough for it, and to open every page in a browser would make the research slow for no gain. But the person takes any link you give as a page you read, so when you link a page that you did not open, mark it as a lead next to the link. With the links, the person can check the call and buy from the page you read. The search keywords find the options you did not look at; they do not replace the links to the ones you did.
