@@ -57,3 +57,10 @@ Give each fact that could change an answer as a claim with a link to the page it
 ```
 
 For a holding that is not a business, such as gold, a currency or an index, links 2 and 3 become one question: what gives the thing its value, and what could take that away.
+
+Two subjects are not a single holding, and they keep the top lines and the last five headings and replace the five links.
+
+- **The whole portfolio.** What the holdings are together, seen through each fund to what it owns: the few bets they really are; what one shock does to all of them at once; what would do well if the main belief is wrong, and whether any of it is held. In words and in shares of the public funds, with none of the person's amounts.
+- **The environment.** The price of money (central bank rates, government bond yields, inflation); the currency of the holdings against the currency of the person's life; rules and politics that reach the holdings; where the cycle and the level of the market stand. For each: the fact with its source and date, the path from it to the holdings, and what the holdings assume about it. Exposure, not forecast.
+
+In every document, the part "What changed since the document before" is written last, after the new findings are in. It also names what the earlier document did not consider.
