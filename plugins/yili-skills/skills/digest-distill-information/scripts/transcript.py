@@ -7,6 +7,7 @@
     python3 transcript.py <url> [--timestamps]             every word, in paragraphs
     python3 transcript.py <url> --speech                   no captions: transcribe the audio on this computer
     python3 transcript.py captions.json --grep 杠杆         a caption file saved on this computer
+    python3 transcript.py video.mp4 --speech               a video or audio file saved on this computer
 
 --lang ja picks the caption language. --context 30 sets the seconds kept on each side of a --grep match.
 --cookies cookies.txt sends a browser's cookies (Netscape format), for a site such as Douyin that refuses requests
@@ -17,8 +18,10 @@ YouTube, Bilibili, Vimeo and many other sites. Only the caption file is download
 which downloads the audio and needs the faster-whisper package. Details and words are cached in the system
 temp folder, so a second call on the same video does not fetch it again.
 
-In place of a URL, give the path of a caption file on this computer: a Bilibili caption file (JSON with a
-"body" list), YouTube json3, WebVTT or SRT. This is for captions that only a signed-in browser can reach.
+In place of a URL, give the path of a file on this computer: a caption file (a Bilibili caption file, JSON
+with a "body" list, YouTube json3, WebVTT or SRT), or a video or audio file with --speech. This is for
+material that only a browser can reach, such as captions behind a sign-in or a video that a site's page plays
+but refuses to give yt-dlp.
 
 Exit codes: 0 ok · 1 failed · 3 yt-dlp missing · 4 blocked by the site · 5 no captions (try --speech, or
 record the video as a pointer: who, what, link, timestamp).
@@ -39,6 +42,8 @@ INFO_FIELDS = ("id", "title", "channel", "uploader", "upload_date", "webpage_url
                "like_count", "comment_count", "description", "chapters", "language", "subtitles",
                "automatic_captions")
 SPEECH_MODEL = "small"
+MEDIA_SUFFIXES = {".mp4", ".m4a", ".m4v", ".mp3", ".aac", ".wav", ".ogg", ".opus", ".flac", ".webm", ".mkv",
+                  ".mov", ".ts", ".flv"}
 COOKIES = None  # a cookies.txt path from --cookies
 INFO_TTL = 3 * 3600  # caption links in the details expire after some hours
 DESCRIPTION_LIMIT = 3000
@@ -325,18 +330,29 @@ def speech_available():
         return False
 
 
+def speech_to_text(audio, lang):
+    """[(start_seconds, text)] from a video or audio file on this computer, with faster-whisper."""
+    if not speech_available():
+        fail("speech-to-text needs the faster-whisper package. Ask the user before installing it "
+             "(python3 -m pip install --user faster-whisper); otherwise record the video as a pointer.", 5)
+    from faster_whisper import WhisperModel
+
+    model = WhisperModel(SPEECH_MODEL, compute_type="int8")
+    segments, _ = model.transcribe(str(audio), language=lang)
+    return [(round(s.start, 2), " ".join(s.text.split())) for s in segments if s.text.strip()]
+
+
+SPEECH_NOTE = (f"Words: speech-to-text on this computer (faster-whisper {SPEECH_MODEL}), not captions. "
+               "Names, numbers and model codes may be wrong; check them against frames or the description.")
+
+
 def transcribe(url, lang):
     """(cues, note) from local speech-to-text: download the audio, then run faster-whisper on it."""
     cached = load_cached(url, f"speech-{SPEECH_MODEL}")
-    note = (f"Words: speech-to-text on this computer (faster-whisper {SPEECH_MODEL}), not captions. "
-            "Names, numbers and model codes may be wrong; check them against frames or the description.")
     if cached is not None:
-        return [tuple(c) for c in cached], note
+        return [tuple(c) for c in cached], SPEECH_NOTE
     if not speech_available():
-        fail("no captions, and speech-to-text needs the faster-whisper package. Ask the user before installing "
-             "it (python3 -m pip install --user faster-whisper); otherwise record the video as a pointer.", 5)
-    from faster_whisper import WhisperModel
-
+        speech_to_text(None, lang)  # fails with the install hint before anything is downloaded
     folder = Path(tempfile.mkdtemp(prefix="claude-audio-"))
 
     def download(yt_dlp):
@@ -347,11 +363,20 @@ def transcribe(url, lang):
     audio = next(folder.glob("audio.*"), None)
     if audio is None:
         fail("failed: the audio could not be downloaded. Record the video as a pointer instead.", 1)
-    model = WhisperModel(SPEECH_MODEL, compute_type="int8")
-    segments, _ = model.transcribe(str(audio), language=lang)
-    cues = [(round(s.start, 2), " ".join(s.text.split())) for s in segments if s.text.strip()]
+    cues = speech_to_text(audio, lang)
     save_cached(url, f"speech-{SPEECH_MODEL}", cues)
-    return cues, note
+    return cues, SPEECH_NOTE
+
+
+def transcribe_file(path, lang):
+    """(cues, note) from a video or audio file on this computer; cached by the file's path, size and time."""
+    stat = Path(path).stat()
+    key = f"file:{Path(path).resolve()}:{stat.st_size}:{int(stat.st_mtime)}"
+    cached = load_cached(key, f"speech-{SPEECH_MODEL}")
+    if cached is None:
+        cached = speech_to_text(path, lang)
+        save_cached(key, f"speech-{SPEECH_MODEL}", cached)
+    return [tuple(c) for c in cached], SPEECH_NOTE
 
 
 def main():
@@ -370,7 +395,14 @@ def main():
     global COOKIES
     COOKIES = args.cookies
 
-    if Path(args.url).is_file():
+    if Path(args.url).is_file() and Path(args.url).suffix.lower() in MEDIA_SUFFIXES:
+        print(f"# {Path(args.url).name}")
+        if args.info:
+            return
+        if not args.speech:
+            fail("a video or audio file has no captions to read: add --speech to transcribe it here.", 5)
+        found = transcribe_file(args.url, args.lang)
+    elif Path(args.url).is_file():
         cues = parse_file(args.url)
         print(f"# {Path(args.url).name}")
         if args.info:
