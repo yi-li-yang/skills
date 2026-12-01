@@ -5,12 +5,9 @@
     python3 page.py <url> --out <folder> --wait 20         wait longer for a slow player (default 12 seconds)
     python3 page.py <url> --out <folder> --no-media        keep the data and the captions only
     python3 page.py <url> --out <folder> --cookies c.txt   start with a browser's cookies (Netscape cookies.txt)
-    python3 page.py <url> --out <folder> --phone           open it as a phone does
 
 Some sites play a video to any visitor's browser but refuse a downloader such as yt-dlp, because their page
-signs its own requests. A browser that loads the page gets what any visitor gets. A site that refuses a
-computer's browser may still serve a share link to a phone, because share links are made to open on phones,
-for example from a chat; --phone opens the page as a phone does. This script keeps:
+signs its own requests. A browser that loads the page gets what any visitor gets. This script keeps:
 
     page.json        the final URL, the title, the description and where every other file came from
     data/NN.json     each JSON the page fetched or carried in its HTML; the details (author, date, counts,
@@ -43,7 +40,6 @@ CAPTION_SUFFIXES = (".vtt", ".srt")
 CAPTION_HINTS = ("subtitle", "caption")
 WALL_HINTS = ("captcha", "verify", "验证", "login", "passport", "signin", "登录", "sorry")
 CHECK_HINTS = ("captcha", "verifycenter")
-PHONE = "iPhone 13"
 SEGMENT_SUFFIXES = (".m4s", ".ts")
 CHUNK = 1 << 20
 
@@ -181,9 +177,6 @@ def main():
     parser.add_argument("--wait", type=float, default=12.0, help="seconds to let the page play (default 12)")
     parser.add_argument("--no-media", action="store_true", help="keep the data and the captions only")
     parser.add_argument("--cookies", metavar="FILE", help="a browser's cookies.txt to start with")
-    parser.add_argument("--phone", action="store_true",
-                        help="open the page as a phone does; a share link made for phones often leads to a "
-                             "simpler public page")
     args = parser.parse_args()
 
     try:
@@ -229,7 +222,7 @@ def main():
 
     with sync_playwright() as playwright:
         browser = launch(playwright)
-        context = browser.new_context(**(playwright.devices[PHONE] if args.phone else {}))
+        context = browser.new_context()
         if args.cookies:
             load_cookies(context, args.cookies)
         page = context.new_page()
@@ -250,12 +243,12 @@ def main():
                  "Record the item as a pointer, or ask the user.", 4)
         if urllib.parse.urlsplit(final_url).path != urllib.parse.urlsplit(landed).path:
             fail(f"stopped: the page left the item while it played ({landed} -> {final_url}), as a site does when "
-                 "it refuses this browser. What it kept is not the item. Try --phone, record the item as a "
-                 "pointer, or ask the user.", 4)
+                 "it refuses this browser. What it kept is not the item. Record the item as a pointer, or ask "
+                 "the user.", 4)
         if checks:
             fail(f"stopped: the page showed a captcha ({checks[0].split('?')[0]}); the browser ended on "
-                 f"{final_url}. What it kept is not the item. Try --phone, record the item as a pointer, or ask "
-                 "the user.", 4)
+                 f"{final_url}. What it kept is not the item. Record the item as a pointer, or ask the "
+                 "user.", 4)
         description = page.evaluate("""() => (document.querySelector('meta[property="og:description"]')
             || document.querySelector('meta[name="description"]') || {}).content || ''""")
         for text in page.evaluate("""() => [...document.querySelectorAll(

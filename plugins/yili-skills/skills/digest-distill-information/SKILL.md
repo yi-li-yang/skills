@@ -42,10 +42,13 @@ The scripts are in the `scripts` folder next to this file. Run them with `python
 - `transcript.py <url> --grep <terms>` prints only the stretches that mention a term, with timestamps. Use the words of the video's own language. `--from 12:00 --to 15:30` prints one stretch. With neither, it prints every word.
 - `transcript.py <url> --speech` transcribes the audio on this computer when the video has no captions.
 - `frames.py <url> 12:40 13:05 --out <folder>` saves a frame at each moment. Choose a folder that this session can read without asking, such as its scratchpad or working folder, then read the saved files as images.
+- `page.py <url> --out <folder>` is for a site that plays a video to a visitor's browser but refuses yt-dlp. It loads the page in a headless browser and keeps what the page itself fetched: its data, its caption files and its audio or video. `transcript.py` and `frames.py` take a saved caption, video or audio file in place of a URL.
 
-The scripts need yt-dlp, and frames also need ffmpeg. Speech-to-text needs faster-whisper. Do not install any of them without asking the user. When a tool is missing or a site blocks it, the script says so. Then record the item as a pointer: who, what, the link and the moment, so the user can watch it themselves.
+The scripts need yt-dlp, and frames also need ffmpeg. Speech-to-text needs faster-whisper, and `page.py` needs playwright. Do not install any of them without asking the user. When a tool is missing or a site blocks it, the script says so. Then record the item as a pointer: who, what, the link and the moment, so the user can watch it themselves.
 
 Use the simplest way that gives the words reliably. Many Chinese videos have no captions on YouTube; the same video is often on Bilibili, where it has AI captions. Bilibili shows those captions only to a signed-in user. When a signed-in browser is the simplest way, ask the user to sign in, or to let you use a browser where they are signed in. In that browser, on the video's page, `window.__INITIAL_STATE__` holds the `aid` and the `cid`. The page's own request to `https://api.bilibili.com/x/player/wbi/v2?aid=<aid>&cid=<cid>`, sent with the page's sign-in, lists the caption tracks under `data.subtitle.subtitles`. The track with `lan` `ai-zh` has a `subtitle_url` that works for a short time without the sign-in. Download it on this computer with the header `Referer: https://www.bilibili.com/`, then give the file's path to `transcript.py` in place of the URL.
+
+A site can refuse even a browser that is not signed in: it shows a captcha, or it sends the browser away from the item, as Douyin does to a cloud server. A captcha means the site wants a person there. Then the item needs a browser where the user is signed in, or a file that the user saved; until one of them is available, record the item as a pointer.
 
 ## Each form
 
