@@ -45,6 +45,8 @@ The scripts are in the `scripts` folder next to this file. Run them with `python
 
 The scripts need yt-dlp, and frames also need ffmpeg. Speech-to-text needs faster-whisper. Do not install any of them without asking the user. When a tool is missing or a site blocks it, the script says so. Then record the item as a pointer: who, what, the link and the moment, so the user can watch it themselves.
 
+Use the simplest way that gives the words reliably. Many Chinese videos have no captions on YouTube; the same video is often on Bilibili, where it has AI captions. Bilibili shows those captions only to a signed-in user. When a signed-in browser is the simplest way, ask the user to sign in, or to let you use a browser where they are signed in. In that browser, on the video's page, `window.__INITIAL_STATE__` holds the `aid` and the `cid`. The page's own request to `https://api.bilibili.com/x/player/wbi/v2?aid=<aid>&cid=<cid>`, sent with the page's sign-in, lists the caption tracks under `data.subtitle.subtitles`. The track with `lan` `ai-zh` has a `subtitle_url` that works for a short time without the sign-in. Download it on this computer with the header `Referer: https://www.bilibili.com/`, then give the file's path to `transcript.py` in place of the URL.
+
 ## Each form
 
 - **Video.** Take the words from the captions. If there are none, use speech-to-text if it is installed. Automatic captions and speech-to-text often get names, numbers and model codes wrong, so check them against a frame or the description. Take frames where the claim is something shown.

@@ -6,6 +6,7 @@
     python3 transcript.py <url> --from 12:00 --to 15:30    one stretch
     python3 transcript.py <url> [--timestamps]             every word, in paragraphs
     python3 transcript.py <url> --speech                   no captions: transcribe the audio on this computer
+    python3 transcript.py captions.json --grep 杠杆         a caption file saved on this computer
 
 --lang ja picks the caption language. --context 30 sets the seconds kept on each side of a --grep match.
 
@@ -13,6 +14,9 @@ The words come from the video's own captions (human-made first, then automatic) 
 YouTube, Bilibili, Vimeo and many other sites. Only the caption file is downloaded, except with --speech,
 which downloads the audio and needs the faster-whisper package. Details and words are cached in the system
 temp folder, so a second call on the same video does not fetch it again.
+
+In place of a URL, give the path of a caption file on this computer: a Bilibili caption file (JSON with a
+"body" list), YouTube json3, WebVTT or SRT. This is for captions that only a signed-in browser can reach.
 
 Exit codes: 0 ok · 1 failed · 3 yt-dlp missing · 4 blocked by the site · 5 no captions (try --speech, or
 record the video as a pointer: who, what, link, timestamp).
@@ -65,6 +69,18 @@ def parse_vtt(text):
             cues.append((start, line))
             last = line
     return cues
+
+
+def parse_file(path):
+    """A caption file on this computer -> [(start_seconds, text)]: Bilibili JSON, json3, WebVTT or SRT."""
+    text = Path(path).read_text(encoding="utf-8-sig")
+    if text.lstrip().startswith("{"):
+        data = json.loads(text)
+        if "body" in data:  # Bilibili: {"body": [{"from": 1.2, "to": 3.4, "content": "..."}]}
+            return [(float(c.get("from", 0)), " ".join(str(c.get("content", "")).split()))
+                    for c in data["body"] if str(c.get("content", "")).strip()]
+        return parse_json3(data)
+    return parse_vtt(text)
 
 
 def clock(seconds):
@@ -335,7 +351,7 @@ def transcribe(url, lang):
 
 def main():
     parser = argparse.ArgumentParser(description="Print what a video says: details, chapters and words.")
-    parser.add_argument("url")
+    parser.add_argument("url", help="the video's URL, or the path of a caption file on this computer")
     parser.add_argument("--info", action="store_true", help="details, chapters, description and caption tracks only")
     parser.add_argument("--grep", nargs="+", metavar="TERM", help="print only the stretches that mention a term")
     parser.add_argument("--context", type=float, default=30.0, help="seconds kept on each side of a match (30)")
@@ -346,12 +362,19 @@ def main():
     parser.add_argument("--speech", action="store_true", help="transcribe the audio here when there are no captions")
     args = parser.parse_args()
 
-    info = fetch_info(args.url)
-    print(header(info, args.url, full=args.info))
-    if args.info:
-        return
-
-    found = fetch_captions(args.url, info, args.lang)
+    if Path(args.url).is_file():
+        cues = parse_file(args.url)
+        print(f"# {Path(args.url).name}")
+        if args.info:
+            print(f"{len(cues)} captions, {clock(cues[-1][0]) if cues else '00:00'} long")
+            return
+        found = cues, "Words: a caption file on this computer"
+    else:
+        info = fetch_info(args.url)
+        print(header(info, args.url, full=args.info))
+        if args.info:
+            return
+        found = fetch_captions(args.url, info, args.lang)
     if found is None:
         if not args.speech:
             installed = "installed" if speech_available() else "not installed"
