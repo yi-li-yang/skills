@@ -9,6 +9,8 @@
     python3 transcript.py captions.json --grep 杠杆         a caption file saved on this computer
 
 --lang ja picks the caption language. --context 30 sets the seconds kept on each side of a --grep match.
+--cookies cookies.txt sends a browser's cookies (Netscape format), for a site such as Douyin that refuses requests
+without them.
 
 The words come from the video's own captions (human-made first, then automatic) through yt-dlp, which reads
 YouTube, Bilibili, Vimeo and many other sites. Only the caption file is downloaded, except with --speech,
@@ -37,6 +39,7 @@ INFO_FIELDS = ("id", "title", "channel", "uploader", "upload_date", "webpage_url
                "like_count", "comment_count", "description", "chapters", "language", "subtitles",
                "automatic_captions")
 SPEECH_MODEL = "small"
+COOKIES = None  # a cookies.txt path from --cookies
 INFO_TTL = 3 * 3600  # caption links in the details expire after some hours
 DESCRIPTION_LIMIT = 3000
 
@@ -264,8 +267,10 @@ def guarded(action):
 
 
 def options(**extra):
-    return {"skip_download": True, "quiet": True, "no_warnings": True, "noplaylist": True, "logger": Silent(),
-            **extra}
+    base = {"skip_download": True, "quiet": True, "no_warnings": True, "noplaylist": True, "logger": Silent()}
+    if COOKIES:
+        base["cookiefile"] = COOKIES
+    return {**base, **extra}
 
 
 def fetch_info(url, fresh=False):
@@ -360,7 +365,10 @@ def main():
     parser.add_argument("--lang", help="caption language code, e.g. en, ja, zh-Hans (default: the video's own)")
     parser.add_argument("--timestamps", action="store_true", help="prefix each paragraph with [mm:ss]")
     parser.add_argument("--speech", action="store_true", help="transcribe the audio here when there are no captions")
+    parser.add_argument("--cookies", metavar="FILE", help="a browser's cookies.txt, for sites that refuse requests without them")
     args = parser.parse_args()
+    global COOKIES
+    COOKIES = args.cookies
 
     if Path(args.url).is_file():
         cues = parse_file(args.url)

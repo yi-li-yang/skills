@@ -99,6 +99,7 @@ def main():
     parser.add_argument("moments", nargs="+", help="moments such as 12:40, 1:02:30 or 95")
     parser.add_argument("--width", type=int, default=768, help="frame width in pixels (default 768)")
     parser.add_argument("--out", help="folder to save the frames in (default: the system temp folder)")
+    parser.add_argument("--cookies", metavar="FILE", help="a browser's cookies.txt, for sites that refuse requests without them")
     args = parser.parse_args()
 
     try:
@@ -117,6 +118,8 @@ def main():
 
     options = {"skip_download": True, "quiet": True, "no_warnings": True, "noplaylist": True,
                "logger": Silent(), "format": f"bv*[height<={MAX_HEIGHT}]/b[height<={MAX_HEIGHT}]/bv*/b"}
+    if args.cookies:
+        options["cookiefile"] = args.cookies
     try:
         with yt_dlp.YoutubeDL(options) as ydl:
             info = ydl.extract_info(args.url, download=False)
