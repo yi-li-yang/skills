@@ -133,5 +133,35 @@
     "prompt": "Which stocks and shares ISA provider should I pick in the UK: Trading 212, Vanguard or InvestEngine? I only want low fees.",
     "expect": ["research-before-buy"],
     "forbid": ["invest-with-reasons"]
+  },
+  {
+    "id": "note-keep-en",
+    "prompt": "This interview changed how I think about the AI trade: https://www.youtube.com/watch?v=s9o8xfQhk0c Take in the main ideas and keep them so they come back when I look at my investments.",
+    "expect": ["auto-note-taking"]
+  },
+  {
+    "id": "note-half-watched-zh",
+    "prompt": "这个访谈我看了一半，很有料，剩下的你帮我看完，把核心意思整理成笔记留着 https://www.bilibili.com/video/BV12myDzEEjs",
+    "expect": ["auto-note-taking"]
+  },
+  {
+    "id": "note-other-words",
+    "prompt": "Listened to this on my run and a lot of it stuck with me. Can you go through the whole thing and write up what's worth remembering? https://www.youtube.com/watch?v=s9o8xfQhk0c",
+    "expect": ["auto-note-taking"]
+  },
+  {
+    "id": "note-fact-question",
+    "prompt": "In this review https://www.youtube.com/watch?v=dQw4w9WgXcQ, does the reviewer say the suction drops after a year of use?",
+    "expect": ["digest-distill-information"],
+    "forbid": ["auto-note-taking"]
+  },
+  {
+    "id": "note-unrelated",
+    "prompt": "Write a Python function that reverses the words in a sentence.",
+    "forbid": ["auto-note-taking"]
+  },
+  {
+    "id": "note-summary-edge",
+    "prompt": "总结一下这个视频 https://www.youtube.com/watch?v=s9o8xfQhk0c"
   }
 ]

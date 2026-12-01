@@ -31,6 +31,15 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(cues, [(0.0, "hello everyone"), (2.1, "welcome to the review")])
 
 
+    def test_local_bilibili_file_skips_empty_lines(self):
+        cues = transcript.parse_file(FIXTURES / "bilibili.json")
+        self.assertEqual(cues, [(0.0, "很多年轻的投资人"), (150.5, "就查杠杆嘛")])
+
+    def test_local_file_of_another_format(self):
+        self.assertEqual(transcript.parse_file(FIXTURES / "plain.srt"),
+                         transcript.parse_vtt((FIXTURES / "plain.srt").read_text()))
+
+
 class RenderTests(unittest.TestCase):
     def test_paragraphs_split_by_window_with_timestamps(self):
         cues = [(0, "a"), (30, "b"), (61, "c")]

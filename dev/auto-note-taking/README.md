@@ -1,0 +1,40 @@
+# auto-note-taking
+
+Takes in material that Yili found worth keeping (a video, a podcast, an interview, an article) and keeps it as a note in one library that every way of talking to Claude can read. Later, when a question touches what was kept, the note comes back as one voice among others.
+
+## Why it exists
+
+Yili watches interviews and talks that are useful but not systematic, and does not always watch them to the end. The wish was an external knowledge base: whatever Yili adds is found again when it is relevant, in Claude Code, on claude.ai, on the phone and in subagents. The first use is the investing framework, where a kept voice joins the "many voices" step.
+
+## How it is built
+
+- **One library in Google Drive**, folder `Claude library`, with `index`, `notes/` and `voices/`. Drive is the one store that Claude Code, claude.ai and the phone can all read and write through the Drive connector. The connector can change only the files it created, so the skill creates everything through it.
+- **Notes only.** No video, audio or transcript is kept. Each claim carries its link and timestamp. A note is about 5-7 KB, so ten years at 20 notes a month is under 20 MB.
+- **A note is written once and not changed**; a voice page for a recurring speaker is updated and records how the speaker's dated predictions turned out.
+- **Facts in a note are checked when they are used**, not when the note is written.
+- **The note is in the language of the material**, so no claim is changed by translation. Everything else is in English.
+- **Reading is cheap**: a search in the library, then only the notes that bear on the question.
+
+Things that were considered and not built: a vector database or a retrieval service (too much machine for hundreds of notes), a library in a git repository (claude.ai and the phone cannot write to it), library tools in the finance connector (code to maintain), and keeping transcripts (tokens and storage, when the link already leads to the source).
+
+## The first test (2026-12-01)
+
+The note on Fu Peng's interview "为什么每次市场崩盘，大多数人都跑不掉？" (不会就问, recorded 2026-09-20) was written from the link alone, through the investing lens, without knowing which points Yili valued. Yili had kept several points in mind and did not say them; all of them were in the note.
+
+The interview had no captions on YouTube. The same interview on Bilibili had AI captions that need a sign-in; they were read through Yili's signed-in browser, which is now described in the reading skill, and `transcript.py` reads such a saved caption file.
+
+## What the runs showed (2026-12-01)
+
+- **Routing, 12 cases, all passed (about 0.25 USD).** Three wordings of "take this in and keep the core" found the skill, in English and Chinese, including "I watched half". A question about one fact in a video and an unrelated task did not. "总结一下这个视频" loaded only the reading skill, so a plain summary does not take a note. The nearby cases for the reading and investing skills still pass.
+- **A cheaper model takes notes well enough.** Sonnet, blind to the first note, wrote one with the same claims, one more dated prediction and finer doubts, but 12.7 KB against 5 KB. The skill now asks for a sentence or two for each claim.
+- **Drive search finds a Markdown note in Chinese and in English**, a few minutes after the note is created.
+- **An unrelated question did not touch the library** (renting a flat in London).
+- **Recall inside a running skill failed three times.** For "Nvidia beat expectations and the price fell; what does it mean for my AI hardware holdings?" the investing skill loaded each time, and its answer never used the Fu Peng note, which bears directly on it. Moving the investing skill's question about kept voices into its opening scan did not change that. A clause in this skill's description ("those notes are in a library that this skill knows how to find") made the session search Drive, but for the notebook of reasons, not the library. The cause: Claude does not know the library exists, so it does not look, and inside a running skill it answers the question itself, as `dev/routing/RESULTS.md` found before.
+- **The fix is a fact about where things are, not pressure to load.** Yili's own settings now say where the library is: one line in the global `CLAUDE.md` for Claude Code, and the same line in the claude.ai preferences for claude.ai and the phone. This was not run again before the pull request, at Yili's choice. Check it on the next real investing question.
+
+## Checks
+
+- `python -m pytest dev`: shape of the skill, no skill names another, versions match.
+- `python dev/routing/run.py note-*`: the routing cases for this skill in `dev/routing/cases.json`.
+- An end-to-end run before the pull request, judged by Yili: one new note from a link, one related investing question, one unrelated question.
+- After the merge: one related question on the phone, because claude.ai gets the plugin from the marketplace.
