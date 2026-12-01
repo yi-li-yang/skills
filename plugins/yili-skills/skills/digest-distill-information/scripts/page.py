@@ -5,9 +5,12 @@
     python3 page.py <url> --out <folder> --wait 20         wait longer for a slow player (default 12 seconds)
     python3 page.py <url> --out <folder> --no-media        keep the data and the captions only
     python3 page.py <url> --out <folder> --cookies c.txt   start with a browser's cookies (Netscape cookies.txt)
+    python3 page.py <url> --out <folder> --phone           open it as a phone does
 
 Some sites play a video to any visitor's browser but refuse a downloader such as yt-dlp, because their page
-signs its own requests. A browser that loads the page gets what any visitor gets. This script keeps:
+signs its own requests. A browser that loads the page gets what any visitor gets. A site that refuses a
+computer's browser may still serve a share link to a phone, because share links are made to open on phones,
+for example from a chat; --phone opens the page as a phone does. This script keeps:
 
     page.json        the final URL, the title, the description and where every other file came from
     data/NN.json     each JSON the page fetched or carried in its HTML; the details (author, date, counts,
@@ -38,7 +41,9 @@ from pathlib import Path
 CAPTION_TYPES = ("text/vtt", "application/x-subrip")
 CAPTION_SUFFIXES = (".vtt", ".srt")
 CAPTION_HINTS = ("subtitle", "caption")
-WALL_HINTS = ("captcha", "verify", "验证", "login", "passport", "signin", "登录")
+WALL_HINTS = ("captcha", "verify", "验证", "login", "passport", "signin", "登录", "sorry")
+CHECK_HINTS = ("captcha", "verifycenter")
+PHONE = "iPhone 13"
 SEGMENT_SUFFIXES = (".m4s", ".ts")
 CHUNK = 1 << 20
 
@@ -176,6 +181,9 @@ def main():
     parser.add_argument("--wait", type=float, default=12.0, help="seconds to let the page play (default 12)")
     parser.add_argument("--no-media", action="store_true", help="keep the data and the captions only")
     parser.add_argument("--cookies", metavar="FILE", help="a browser's cookies.txt to start with")
+    parser.add_argument("--phone", action="store_true",
+                        help="open the page as a phone does; a share link made for phones often leads to a "
+                             "simpler public page")
     args = parser.parse_args()
 
     try:
@@ -186,7 +194,7 @@ def main():
     out = Path(args.out)
     for sub in ("data", "captions"):
         (out / sub).mkdir(parents=True, exist_ok=True)
-    sources, media_seen = {}, {}
+    sources, media_seen, checks = {}, {}, []
 
     def keep(kind, url, body, suffix):
         folder = out / ("data" if kind == "data" else "captions")
@@ -196,6 +204,13 @@ def main():
 
     def on_response(response):
         try:
+            # A captcha can come in a frame while the address bar stays on the page. Only a page or frame
+            # counts, because some sites load their captcha script on every page; and only the host and path,
+            # because ordinary requests carry words such as verifyFp in their query.
+            parts = urllib.parse.urlparse(response.url)
+            if response.request.resource_type == "document" and any(
+                    hint in f"{parts.hostname}{parts.path}".lower() for hint in CHECK_HINTS):
+                checks.append(response.url)
             kind = kind_of(response.url, response.headers.get("content-type"))
             if kind == "media":
                 media_seen.setdefault(without_range(response.url),
@@ -214,7 +229,7 @@ def main():
 
     with sync_playwright() as playwright:
         browser = launch(playwright)
-        context = browser.new_context()
+        context = browser.new_context(**(playwright.devices[PHONE] if args.phone else {}))
         if args.cookies:
             load_cookies(context, args.cookies)
         page = context.new_page()
@@ -223,6 +238,7 @@ def main():
             page.goto(args.url, wait_until="domcontentloaded", timeout=60000)
         except Exception as error:
             fail(f"failed: the page did not load ({str(error).splitlines()[0]})", 1)
+        landed = page.url
         page.wait_for_timeout(3000)
         page.evaluate("""() => document.querySelectorAll('video, audio').forEach(m => {
             m.muted = true; const p = m.play(); if (p) p.catch(() => {}); })""")
@@ -232,6 +248,14 @@ def main():
         if any(hint in final_url.lower() for hint in WALL_HINTS) and final_url.split("?")[0] != args.url.split("?")[0]:
             fail(f"stopped: the page sent the browser to a sign-in or a check ({final_url}). "
                  "Record the item as a pointer, or ask the user.", 4)
+        if urllib.parse.urlsplit(final_url).path != urllib.parse.urlsplit(landed).path:
+            fail(f"stopped: the page left the item while it played ({landed} -> {final_url}), as a site does when "
+                 "it refuses this browser. What it kept is not the item. Try --phone, record the item as a "
+                 "pointer, or ask the user.", 4)
+        if checks:
+            fail(f"stopped: the page showed a captcha ({checks[0].split('?')[0]}); the browser ended on "
+                 f"{final_url}. What it kept is not the item. Try --phone, record the item as a pointer, or ask "
+                 "the user.", 4)
         description = page.evaluate("""() => (document.querySelector('meta[property="og:description"]')
             || document.querySelector('meta[name="description"]') || {}).content || ''""")
         for text in page.evaluate("""() => [...document.querySelectorAll(
@@ -240,6 +264,25 @@ def main():
             if data is not None:
                 keep("data", final_url + " (in the page)", json.dumps(data, ensure_ascii=False).encode("utf-8"),
                      ".json")
+        # Many pages carry their data in a global that an inline script sets, such as window._ROUTER_DATA or
+        # window.__INITIAL_STATE__. Keep each one that is an object.
+        for name, text in page.evaluate(r"""() => {
+                const names = new Set();
+                for (const s of document.querySelectorAll('script:not([src])'))
+                    for (const m of s.textContent.matchAll(/(?:window|self)\.([A-Za-z_$][\w$]*)\s*=(?!=)/g))
+                        names.add(m[1]);
+                const kept = [];
+                for (const n of names) {
+                    try {
+                        const v = window[n];
+                        if (v && typeof v === 'object') {
+                            const t = JSON.stringify(v);
+                            if (t && t.length > 2 && t.length < 20e6) kept.push([n, t]);
+                        }
+                    } catch (e) {}
+                }
+                return kept; }"""):
+            keep("data", f"{final_url} (window.{name})", text.encode("utf-8"), ".json")
         user_agent = page.evaluate("() => navigator.userAgent")
         cookies = context.cookies()
         browser.close()
