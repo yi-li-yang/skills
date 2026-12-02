@@ -46,6 +46,9 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(transcript.render(cues, timestamps=True), "[00:00] a b\n\n[01:01] c")
         self.assertEqual(transcript.render(cues), "a b\n\nc")
 
+    def test_timestamps_past_an_hour_show_hours(self):
+        self.assertEqual(transcript.render([(6658, "a")], timestamps=True), "[1:50:58] a")
+
 
 class TrackTests(unittest.TestCase):
     def test_human_captions_in_native_language_win(self):
