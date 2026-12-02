@@ -28,6 +28,10 @@ Both scripts are in `plugins/yili-skills/skills/digest-distill-information/scrip
 
 Install what you want Claude to have: `python3 -m pip install --user yt-dlp imageio-ffmpeg`, and `faster-whisper "ctranslate2<4.7"` for speech-to-text (ctranslate2 4.7 to 4.9 crashed on Windows while loading the model; speech-to-text runs on the CPU, because a GPU without its full CUDA libraries crashes the process). The skill tells Claude never to install them without asking. Details and words are cached in the system temp folder, so a second `--grep` on the same video does not fetch it again.
 
+## Sites
+
+`references/sites.md` in the skill records how items were read on some sites (Bilibili, Douyin): what worked, what failed, and under which conditions, each with its date. It is a record and not a route. The skill tries the simplest way first each time, also where the record says it failed, because a failure depends on the network, the sign-in, the item and the date. A new site gets its own section in that file; SKILL.md gives no site's route.
+
 `transcript.py` began in `updated-domain-expert` (then called `expertise`), which read captions only. It moved here with `--info`, `--grep`, the time window, the cache and speech-to-text.
 
 ## Tests
