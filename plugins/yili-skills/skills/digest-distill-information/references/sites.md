@@ -4,7 +4,7 @@ What was seen when items were read on some sites. Each entry was seen once, with
 
 ## On any site
 
-- The same item is often on more than one site. A talk that was posted on Douyin is usually on Bilibili too, and a Chinese interview on YouTube often is as well.
+- The same item is often on more than one site. A talk that was posted on Douyin is usually on Bilibili too, and a Chinese interview on YouTube often is as well. A copy that another account posted can be cut or silent, so compare its length with the original and expect `video-to-text` to say when it finds no speech.
 - Speech-to-text gets names and numbers wrong, it writes some words as another word that sounds the same, and it does not say who speaks. Many videos show their words on screen, burned into the frames, and show each speaker's name on a label. Check names and numbers against those frames at the moments that matter, and against the title and the description.
 
 ## YouTube
@@ -24,3 +24,7 @@ What was seen when items were read on some sites. Each entry was seen once, with
 ## Douyin
 
 **Failed, 2026-12-02.** The user's Windows computer, not signed in. yt-dlp, which `video-to-text` uses, asked for fresh cookies and read nothing. An earlier try from a cloud session, on 2026-12-01, got 403. Look for the same item on Bilibili.
+
+**Failed on every way to the audio, 2026-12-02.** One video (6:54, a finance explainer with its words burned into the picture). Without cookies, the share page `iesdouyin.com/share/video/<id>/` loaded but held no data about the video. yt-dlp could not read the cookies of Chrome or Edge on Windows (DPAPI error). In the user's Chrome on a Mac the page played, the video element was a `blob:`, and the browser tool refused to return the addresses of its media ("Cookie/query string data"). Searches for the title found no copy on Bilibili and one on YouTube from another account, of the same length, but its audio was silent.
+
+**Worked, same video, 2026-12-02.** The words were only in the picture. Another session read them from the page in the user's Chrome: about 200 captures of the subtitle strip, one every 2 seconds. The result was complete, and it cost many times what a transcript costs. `frames.py` also read the silent YouTube copy, and the subtitles were readable at 480 pixels wide.

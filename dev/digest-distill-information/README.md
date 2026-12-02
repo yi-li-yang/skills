@@ -41,7 +41,7 @@ Real runs of `video-to-text` on 2026-12-02, on the Windows computer (RTX 4090), 
 
 - YouTube, three videos from 15 minutes to 3.5 hours: captions in 2 to 13 seconds.
 - Bilibili, which shows no captions without a sign-in: 10 minutes of audio in about 17 seconds and 59 minutes in about 46 seconds. Two Chinese lectures came out as readable Simplified Chinese with no punctuation and some words replaced by words that sound the same.
-- Douyin: refused without a browser's cookies. The same item is usually on Bilibili.
+- Douyin: refused without a browser's cookies. The same item is usually on Bilibili. On 2026-12-02 every way to the audio of one video was tried and failed; `references/sites.md` has the list.
 
 ## Evals
 

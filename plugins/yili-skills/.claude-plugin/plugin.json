@@ -1,7 +1,7 @@
 {
   "name": "yili-skills",
   "description": "Yili Yang's skills. Each skill records how he thinks about one kind of question in his daily life and work, and Claude loads it when that question comes up.",
-  "version": "2.13.1",
+  "version": "2.13.2",
   "author": {
     "name": "Yili Yang"
   },
