@@ -16,23 +16,18 @@ It returns findings with their evidence and where they are (timestamps), who is 
 
 ## Tools
 
-Both scripts are in `plugins/yili-skills/skills/digest-distill-information/scripts/`.
-
-| Script | What it does | Needs |
+| Tool | What it does | Needs |
 | --- | --- | --- |
-| `transcript.py <url> --info` | Details, chapters, description and caption tracks, without words | yt-dlp |
-| `transcript.py <url> --grep <terms>` | Only the stretches that mention a term, with timestamps | yt-dlp |
-| `transcript.py <url> --from 12:00 --to 15:30` | One stretch | yt-dlp |
-| `transcript.py <url> --speech` | Speech-to-text when there are no captions | yt-dlp, faster-whisper |
+| `video-to-text <url>` | Details, chapters, description and every word with timestamps: the video's own captions, or its audio transcribed on this computer | the [video-to-text](https://github.com/yi-li-yang/video-to-text) command, installed with `uv tool install` |
 | `frames.py <url> 12:40 13:05` | One frame per moment, 768 pixels wide, fetched by seeking (never the whole video) | yt-dlp, ffmpeg or imageio-ffmpeg |
 
-Install what you want Claude to have: `python3 -m pip install --user yt-dlp imageio-ffmpeg`, and `faster-whisper "ctranslate2<4.7"` for speech-to-text (ctranslate2 4.7 to 4.9 crashed on Windows while loading the model; speech-to-text runs on the CPU, because a GPU without its full CUDA libraries crashes the process). The skill tells Claude never to install them without asking. Details and words are cached in the system temp folder, so a second `--grep` on the same video does not fetch it again.
+`frames.py` is in `plugins/yili-skills/skills/digest-distill-information/scripts/`. `video-to-text` is its own repository, because reading a video's words is one job that anything on this computer can use. It has no options: Claude sends the output to a file and searches the file.
+
+Until 2.13.0 the skill had its own `transcript.py`, with modes for details, search, a time window and speech-to-text. It read captions without a sign-in, so for Bilibili and Douyin Claude took caption and audio addresses from the user's signed-in Chrome, one step at a time, and speech-to-text ran on the CPU (305 seconds for a 16-minute talk). That was slow and failed often. `video-to-text` needs no sign-in: where a site shows no captions, it transcribes the audio on the GPU.
 
 ## Sites
 
-`references/sites.md` in the skill records how items were read on some sites (Bilibili, Douyin): what worked, what failed, and under which conditions, each with its date. It is a record and not a route. The skill tries the simplest way first each time, also where the record says it failed, because a failure depends on the network, the sign-in, the item and the date. A new site gets its own section in that file; SKILL.md gives no site's route.
-
-`transcript.py` began in `updated-domain-expert` (then called `expertise`), which read captions only. It moved here with `--info`, `--grep`, the time window, the cache and speech-to-text.
+`references/sites.md` in the skill records what was seen on some sites: what worked, what failed, and under which conditions, each with its date. It is a record and not a route. A new site gets its own section in that file; SKILL.md gives no site's route.
 
 ## Tests
 
@@ -40,15 +35,13 @@ Install what you want Claude to have: `python3 -m pip install --user yt-dlp imag
 python -m pytest dev/digest-distill-information
 ```
 
-Live checks on 2026-11-21, with yt-dlp 2026.10.26 and imageio-ffmpeg in a separate environment:
+This covers `frames.py`. The tests of `video-to-text` are in its own repository.
 
-- A YouTube video with captions (Steve Jobs' 2005 Stanford address, 15 minutes): `--info` gave the chapters and the caption tracks; `--grep dots` returned two stretches (0:42 and 4:44) instead of the full transcript; `--from 2:00 --to 2:40` returned one stretch; `frames.py` saved frames at 1:00 and 13:30 and skipped a moment past the end.
-- A Bilibili video without captions (乡音计划《四川成都话入门100句》): `--info` worked; asking for words exited with code 5 and said that speech-to-text was not installed; `frames.py` at 0:30 saved a frame that shows lesson 2's ten phrases on screen, which no caption holds.
+Real runs of `video-to-text` on 2026-12-02, on the Windows computer (RTX 4090), not signed in:
 
-Real runs on 2026-12-02, on the Windows computer with the user's signed-in Chrome on a Mac (details in `references/sites.md`):
-
-- A Douyin talk (16:23) with no captions: the audio track that the signed-in page loaded, then `transcript.py <file> --speech`. The first real run of speech-to-text on a saved file failed twice: ctranslate2 4.7 to 4.9 crashed while loading the model on the CPU, and with device "auto" faster-whisper chose a GPU without cuDNN and crashed. Now the CPU is fixed and the install hint names `ctranslate2<4.7`; the run took 305 seconds.
-- A Bilibili interview (1:53:46): `--info` worked without a sign-in, and the captions that the uploader had uploaded came from the signed-in page. Timestamps past an hour printed as `[110:58]`; they now print as `[1:50:58]`.
+- YouTube, three videos from 15 minutes to 3.5 hours: captions in 2 to 13 seconds.
+- Bilibili, which shows no captions without a sign-in: 10 minutes of audio in about 17 seconds and 59 minutes in about 46 seconds. Two Chinese lectures came out as readable Simplified Chinese with no punctuation and some words replaced by words that sound the same.
+- Douyin: refused without a browser's cookies. The same item is usually on Bilibili.
 
 ## Evals
 
