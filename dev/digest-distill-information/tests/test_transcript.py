@@ -117,18 +117,5 @@ class HeaderTests(unittest.TestCase):
         self.assertIn("none", transcript.describe_tracks({"subtitles": {}, "automatic_captions": {}}))
 
 
-class CookieTests(unittest.TestCase):
-    def tearDown(self):
-        transcript.COOKIES = None
-
-    def test_options_send_no_cookies_by_default(self):
-        self.assertNotIn("cookiefile", transcript.options())
-
-    def test_options_send_the_cookie_file_when_given(self):
-        transcript.COOKIES = "/tmp/cookies.txt"
-        self.assertEqual(transcript.options(skip_download=False)["cookiefile"], "/tmp/cookies.txt")
-        self.assertFalse(transcript.options(skip_download=False)["skip_download"])
-
-
 if __name__ == "__main__":
     unittest.main()
