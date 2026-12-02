@@ -21,6 +21,8 @@ How items were read on some sites. Each entry is one way that was seen to work o
 - On the signed-in page, the request above listed seven tracks: `zh-CN`, uploaded by the uploader, and AI tracks (`ai-zh`, `ai-en` and others). The uploader's track is checked by a person, so it is better than the AI track.
 - The browser tool hid the `auth_key` part of each `subtitle_url`. The uploader's track downloaded without it from `https://i0.hdslb.com/bfs/subtitle/<file>.json`; the same path on aisubtitle.hdslb.com got 403. Its length matched the video. Not tried: an `ai-zh` path without `auth_key` on i0.hdslb.com.
 
+**Worked, 2026-12-02.** A cloud session, with the user's Chrome on a Mac, signed in. The cloud session's network refused both caption hosts (aisubtitle.hdslb.com and i0.hdslb.com), so the download had to happen in the page: the page's own `fetch` of `subtitle_url` returned the `ai-zh` track, and the script joined it into lines with timestamps and kept them in a page variable. The browser tool cuts a long result, so the text was read back in slices of about 1,500 characters.
+
 ## Douyin
 
 **Failed, 2026-12-01, from a cloud session.** yt-dlp got 403, also with fresh guest cookies and a browser's user agent. A headless browser that was not signed in got a captcha, and the page then moved to its feed and loaded a sound effect clip. Not tried: yt-dlp from the user's own computer, with the cookies of a signed-in browser.
@@ -31,3 +33,9 @@ How items were read on some sites. Each entry is one way that was seen to work o
 - Captions would be at `video.cla_info.caption_infos[].url` or `interaction_stickers[].auto_video_caption_info.auto_captions[].url`. This item had neither.
 - Audio: the page loaded a DASH audio track (`.../media-audio-und-mp4a/` on a zjcdn.com host) whose signature is in the address's path. It downloaded on this computer with `Referer: https://www.douyin.com/`, at the full length (23.8 MB, 16:23). Not tried: `music.play_url`, a plain mp3 on douyinstatic.com when the sound is the video's original sound; check its length.
 - Words: `transcript.py <file> --speech --lang zh --timestamps`, 305 seconds on the CPU. The subtitles burned into the frames corrected the model names and confirmed the numbers, and the name labels showed who spoke.
+
+## YouTube
+
+**Failed, 2026-12-02, from a cloud session.** yt-dlp got 403 from the session's network proxy on youtube.com. In the user's Chrome, the video (Chinese, 28:29) had no caption tracks: `ytInitialPlayerResponse.captions` was absent and the page offered no transcript. The browser tool refused to return the `streamingData` addresses ("Cookie/query string data").
+
+**Worked, same video, 2026-12-02.** The uploader also posts on Bilibili, under a slightly different channel name and a different title. A Bilibili search for the channel name and title words found it; the length (28:29) and the date confirmed it was the same item, and Bilibili had AI captions. See the Bilibili entry of the same date.
