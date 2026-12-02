@@ -39,6 +39,15 @@ The interview had no captions on YouTube. The same interview on Bilibili had AI 
 - Neither recording date was stated, so the template now asks for an estimate and what it rests on, and `index` has a column for each date.
 - Each new line in `index.md` needed a new `index.md`, because Drive cannot change text. `index` is now a Google Sheet (tab `notes`): the Sheets connector appended a row, and both `get_values` and Drive's plain read returned all rows. A new sheet's first tab is not always named `Sheet1` (the locale decides), so the tab was renamed by its sheet ID 0.
 
+## A playlist of nine videos (2026-12-02)
+
+A YouTube playlist, 巫师's nine videos on household money, 3 hours 37 minutes. Eight had no captions.
+
+- **The first try failed.** A session with the installed plugin still at 2.12.0 wrote its own download and speech-to-text scripts, fell back to the CPU, and had no transcript after 22 minutes. With `video-to-text` the nine videos took about 4 minutes, and about 8 minutes after the speech-to-text was changed to the mode that leaves no speech out.
+- **Nine notes were far too long.** Three Sonnet agents wrote one note for each video, about 32,000 Chinese characters in all. Yili asked for only what is not repeated, holds beyond one case, is not already known to Claude, and is of use to him. That came to one note of 7 claims, about 1,200 characters. What went: textbook content, steps for a US broker and US tax rules, and the claims that came back in several videos. The skill now says what earns a place in a note, and that a series is one note.
+- **Yili reads the note before it is saved**, and here he chose not to keep it. The skill now shows the whole note first and saves it only when he says so.
+- **A reading agent caught a fault in the tool.** One agent saw from the speech rate that about 2.5 minutes of one video were missing. The cause was the batched speech-to-text pipeline; `video-to-text` now transcribes one stretch after another.
+
 ## Checks
 
 - `python -m pytest dev`: shape of the skill, no skill names another, versions match.

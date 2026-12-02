@@ -7,7 +7,7 @@ description: >-
 # Auto note-taking
 
 **Takes:** material that the user found worth keeping, usually a link, and what they keep it for if they say. Later: a question that what they kept may bear on.
-**Returns:** for new material, one note in the user's library and one row in its index, and a few lines to the user on what the note holds. For a question, the kept voices that bear on it, each with who said it, when, and where to find it.
+**Returns:** for new material, the note, shown to the user first; when they choose to keep it, one note in the user's library and one row in its index. For a question, the kept voices that bear on it, each with who said it, when, and where to find it.
 
 ## The idea
 
@@ -33,13 +33,15 @@ Read the whole material, also when the user stopped halfway. The question is *wh
 
 What to keep depends on what the user keeps it for. Ask *what does this person want from this project or field?* Their own words answer it, or a project's own files, or a skill for that field. Keep a claim when it bears on that answer. A project is a free label, such as investing; one note can serve several projects, so write it once and list them all. Test each line: if the user lost it, would their picture change? Drop the small talk, the repetition and the speaker's filler. A note is read again each time it bears on a question, so keep each claim to a sentence or two; the timestamp leads to the detail.
 
+A claim earns its place when the user could not get it elsewhere and can use it: the speaker's own numbers, what happened to the speaker, and a question that the user can put to their own case. What a textbook holds needs no note, because you can say it whenever it is needed. A claim that fits only another person's country, account or product needs none either. When several items are one speaker's one line of thought, such as a series, the same claims come back in each item, so write one note for all of them and give each claim its own link.
+
 Write the note in the language of the material, because each translation can change a claim or a quote. Use the shape in `templates/note.md`.
 
 Say who is speaking with signals, not a verdict: how they earn, what they sell, and what they hold, if they say. When a claim is worth only what its source is worth, ask *how much is this claim worth?* Mark a fact that can be checked and that an answer could turn on. Check it when it is used, not now, because facts are read when they matter.
 
-A note is written once and not changed afterwards. What the speaker said then is the only fair test of the voice. Add the note's row to `index`. When a speaker comes back, write or update their page in `voices/`. The voice page changes; the notes do not.
+The library holds what the user chose to keep, and they cannot choose before they see the note. So show them the whole note first, and save it only when they say to keep it. They may change it or drop it; make their changes before you save, because a saved note is not changed afterwards. What the speaker said then is the only fair test of the voice. When the note is saved, add its row to `index`. When a speaker comes back, write or update their page in `voices/`. The voice page changes; the notes do not.
 
-Tell the user in a few lines what the note holds and where it is.
+Tell the user where the saved note is.
 
 ## Using the library
 
