@@ -53,7 +53,7 @@ When a site refuses a downloader, the user's signed-in page has already fetched 
 
 ## Each form
 
-- **Video.** Take the words from the captions. If there are none, use speech-to-text if it is installed. Automatic captions and speech-to-text often get names, numbers and model codes wrong, so check them against a frame or the description. Take frames where the claim is something shown.
+- **Video.** Take the words from the captions, and prefer captions that a person uploaded to automatic ones. If the site has none, look for the same item on another site before you use speech-to-text, because speech-to-text runs on this computer for a large part of the video's length. Automatic captions and speech-to-text often get names, numbers and model codes wrong, and speech-to-text does not say who speaks, so check them against a frame, the words shown on screen or the description. Take frames where the claim is something shown.
 - **Audio and podcasts.** Treat them like video without frames. Look first for show notes or a transcript on the episode's page.
 - **Image posts and screenshots.** Read the images. The facts are often in them, not in the text.
 - **Comment threads.** Read the top comments and the newest ones. The top ones show what most viewers think. The newest ones show what changed since the item was made.

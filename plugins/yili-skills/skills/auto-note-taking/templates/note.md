@@ -2,7 +2,7 @@
 
 - Source: <a link for each place it is published>
 - Speaker: <who; how they earn; what they sell or hold, if they say>
-- Recorded: <YYYY-MM-DD> · Published: <YYYY-MM-DD> · Length: <duration or size>
+- Recorded: <YYYY-MM-DD, or "not stated" with an estimate and what it rests on> · Published: <YYYY-MM-DD> · Length: <duration or size>
 - Read: <how it was read, for example "platform captions, no frames, comments not read">
 - Projects: <free labels, for example investing> · Subjects: <a few words>
 

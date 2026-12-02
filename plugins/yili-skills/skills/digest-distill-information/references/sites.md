@@ -6,6 +6,7 @@ How items were read on some sites. Each entry is one way that was seen to work o
 
 - The same item is often on more than one site. A Chinese video with no captions on YouTube often has AI captions on Bilibili.
 - To keep what a page fetched, listen before the page fetches it. A listener that starts after the page has loaded finds nothing. One way: open the item's page, start listening, go to another item from inside the site and come back, so that the page fetches the item again while you listen.
+- The browser tool can hide part of what a page script returns, such as a key in an address's query or text that looks encoded. Try the address without that part, or on another host of the same site; a file that needs the key may not need it on every host.
 - Do not send a page's signed request again yourself. The page signs each request, and a copy can be refused or answered with a check for robots.
 - Before you transcribe a downloaded file, check that its length is the item's length. A page also loads other media, such as a sound effect or the next item in a feed.
 - Speech-to-text gets names and numbers wrong, and it does not say who speaks. Many videos show their words on screen, burned into the frames, and show each speaker's name on a label. Check names and numbers against those frames at the moments that matter.

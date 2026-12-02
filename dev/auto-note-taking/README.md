@@ -8,7 +8,7 @@ Yili watches interviews and talks that are useful but not systematic, and does n
 
 ## How it is built
 
-- **One library in Google Drive**, folder `Claude library`, with `index`, `notes/` and `voices/`. Drive is the one store that Claude Code, claude.ai and the phone can all read and write through the Drive connector. The connector can change only the files it created, so the skill creates everything through it.
+- **One library in Google Drive**, folder `Claude library`, with `index`, `notes/` and `voices/`. Drive is the one store that Claude Code, claude.ai and the phone can all read and write through the Drive connector. The connector can rename, move or trash only the files it created, so the skill creates everything through it. It cannot change a file's text at all, so a new line in `index` means a new `index` file with the same name, and the old one goes to the trash (Drive empties the trash after 30 days). A Google Sheet as the index, with rows appended through the Sheets connector, was considered and not built: the plain file is enough while the index is short.
 - **Notes only.** No video, audio or transcript is kept. Each claim carries its link and timestamp. A note is about 5-7 KB, so ten years at 20 notes a month is under 20 MB.
 - **A note is written once and not changed**; a voice page for a recurring speaker is updated and records how the speaker's dated predictions turned out.
 - **Facts in a note are checked when they are used**, not when the note is written.
@@ -31,6 +31,13 @@ The interview had no captions on YouTube. The same interview on Bilibili had AI 
 - **An unrelated question did not touch the library** (renting a flat in London).
 - **Recall inside a running skill failed three times.** For "Nvidia beat expectations and the price fell; what does it mean for my AI hardware holdings?" the investing skill loaded each time, and its answer never used the Fu Peng note, which bears directly on it. Moving the investing skill's question about kept voices into its opening scan did not change that. A clause in this skill's description ("those notes are in a library that this skill knows how to find") made the session search Drive, but for the notebook of reasons, not the library. The cause: Claude does not know the library exists, so it does not look, and inside a running skill it answers the question itself, as `dev/routing/RESULTS.md` found before.
 - **The fix is a fact about where things are, not pressure to load.** Yili's own settings now say where the library is: one line in the global `CLAUDE.md` for Claude Code, and the same line in the claude.ai preferences for claude.ai and the phone. Run again with the line in place, the same question found the library through Drive, read the Fu Peng note, and used it as one dated voice: it linked the note, matched "beat and fell means priced in", declined to count one quarter of falling margin as proof of his prediction, and flagged his unchecked claim about Alphabet's free cash flow as one to check before it is used (about 0.50 USD). It still did not look for a kept voice that disagrees, because the library has only one.
+
+## Real notes (2026-12-02)
+
+- **Douyin, 涌现EmergenceHK, Kerry Zhang and 林超 on cash and AI (16:23).** No captions. Read through the user's signed-in Chrome on the Mac, the audio downloaded and transcribed on the Windows computer; the words burned into the frames corrected the model names and confirmed the numbers. Speech-to-text failed twice before it worked (see the reading skill's README).
+- **Bilibili, 方三文 with 段永平 (1:53:46).** yt-dlp gave the details; the signed-in page listed captions that the uploader had uploaded, and they downloaded without a key. A cheaper model read the whole transcript in a subagent and returned the claims; the key quotes matched the text when checked.
+- Neither recording date was stated, so the template now asks for an estimate and what it rests on, and `index` falls back to the date of publication.
+- Each new line in `index` needed a new `index` file, because the connector cannot change text; the skill now says so.
 
 ## Checks
 

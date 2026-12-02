@@ -19,11 +19,11 @@ A voice is not a conclusion. A library that is read every time can become a cage
 
 The library is one folder in the user's Google Drive, `Claude library`. Drive is the place that every way the user talks to Claude can read and write: Claude Code, claude.ai, the phone and subagents. The folder holds:
 
-- `index`: one line for each note, with the date, the speaker, the title, the subjects, the projects and the link to the note.
+- `index`: one line for each note, with the date it was recorded (or published, when the recording date is not stated), the speaker, the title, the subjects, the projects and the link to the note.
 - `notes/`: one file for each piece of material.
 - `voices/`: one page for each speaker who comes back, with their recurring views, their blind spots, and their dated predictions with how each one turned out.
 
-Keep these names. Every channel finds the library by them. Create the folder and its files through the Drive connector, because the connector can change only the files it created. If this session has no Drive, say so, and give the note in full in the reply.
+Keep these names. Every channel finds the library by them. Create the folder and its files through the Drive connector, because the connector can rename, move or trash only the files it created. It cannot change a file's text, so to add a line to `index`, write `index` again in full as a new file with the same name, then move the old one to the trash. If this session has no Drive, say so, and give the note in full in the reply.
 
 The library keeps notes only, never the video, the audio or the transcript. Each claim carries its link and its timestamp, so the source is one click away, and the library stays small to store and cheap to read.
 

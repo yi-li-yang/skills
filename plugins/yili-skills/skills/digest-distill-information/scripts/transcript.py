@@ -118,7 +118,7 @@ def render(cues, timestamps=False, window=60):
         paragraphs.append((block_start, " ".join(current)))
     out = []
     for start, text in paragraphs:
-        prefix = f"[{int(start // 60):02d}:{int(start % 60):02d}] " if timestamps else ""
+        prefix = f"[{clock(start)}] " if timestamps else ""
         out.append(prefix + text)
     return "\n\n".join(out)
 
