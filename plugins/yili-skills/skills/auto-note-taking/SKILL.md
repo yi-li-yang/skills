@@ -7,7 +7,7 @@ description: >-
 # Auto note-taking
 
 **Takes:** material that the user found worth keeping, usually a link, and what they keep it for if they say. Later: a question that what they kept may bear on.
-**Returns:** for new material, one note in the user's library and one line in its index, and a few lines to the user on what the note holds. For a question, the kept voices that bear on it, each with who said it, when, and where to find it.
+**Returns:** for new material, one note in the user's library and one row in its index, and a few lines to the user on what the note holds. For a question, the kept voices that bear on it, each with who said it, when, and where to find it.
 
 ## The idea
 
@@ -19,11 +19,11 @@ A voice is not a conclusion. A library that is read every time can become a cage
 
 The library is one folder in the user's Google Drive, `Claude library`. Drive is the place that every way the user talks to Claude can read and write: Claude Code, claude.ai, the phone and subagents. The folder holds:
 
-- `index`: one line for each note, with the date it was recorded (or published, when the recording date is not stated), the speaker, the title, the subjects, the projects and the link to the note.
+- `index`: a Google Sheet with one row for each note: the date it was recorded, the date it was published, the speaker, the title, the subjects, the projects and the link to the note.
 - `notes/`: one file for each piece of material.
-- `voices/`: one page for each speaker who comes back, with their recurring views, their blind spots, and their dated predictions with how each one turned out.
+- `voices/`: one Google Doc for each speaker who comes back, with their recurring views, their blind spots, and their dated predictions with how each one turned out.
 
-Keep these names. Every channel finds the library by them. Create the folder and its files through the Drive connector, because the connector can rename, move or trash only the files it created. It cannot change a file's text, so to add a line to `index`, write `index` again in full as a new file with the same name, then move the old one to the trash. If this session has no Drive, say so, and give the note in full in the reply.
+Keep these names. Every channel finds the library by them. Create files through the Drive connector, because it can rename, move or trash only the files it created. Drive cannot change a file's text, so what changes is in a form that another connector edits in place: add a note's row to `index` with the Sheets connector, and edit a voice page with the Docs connector. If this session cannot write a row or a page, give it in the reply so that it can be added later. If this session has no Drive, say so, and give the note in full in the reply.
 
 The library keeps notes only, never the video, the audio or the transcript. Each claim carries its link and its timestamp, so the source is one click away, and the library stays small to store and cheap to read.
 
@@ -37,7 +37,7 @@ Write the note in the language of the material, because each translation can cha
 
 Say who is speaking with signals, not a verdict: how they earn, what they sell, and what they hold, if they say. When a claim is worth only what its source is worth, ask *how much is this claim worth?* Mark a fact that can be checked and that an answer could turn on. Check it when it is used, not now, because facts are read when they matter.
 
-A note is written once and not changed afterwards. What the speaker said then is the only fair test of the voice. Add the note's line to `index`. When a speaker comes back, write or update their page in `voices/`. The voice page changes; the notes do not.
+A note is written once and not changed afterwards. What the speaker said then is the only fair test of the voice. Add the note's row to `index`. When a speaker comes back, write or update their page in `voices/`. The voice page changes; the notes do not.
 
 Tell the user in a few lines what the note holds and where it is.
 
@@ -49,4 +49,4 @@ Use each kept claim as one voice: name the speaker and the date, and give the li
 
 When a dated prediction in a note has come due, record on the speaker's voice page what happened. Over the years, the voice pages show which voices were worth hearing.
 
-When `index` grows too long to read cheaply, split it by subject.
+When `index` grows too long to read cheaply, read only the columns that the question needs, such as the speakers, the subjects and the projects.
