@@ -14,6 +14,12 @@ How items were read on some sites. Each entry is one way that was seen to work o
 
 **Worked, 2026-12-01.** The user's Chrome, signed in. On the video's page, `window.__INITIAL_STATE__` holds the `aid` and the `cid`. The page's own request to `https://api.bilibili.com/x/player/wbi/v2?aid=<aid>&cid=<cid>`, sent with the page's sign-in, lists the caption tracks under `data.subtitle.subtitles`. The track with `lan` `ai-zh` has a `subtitle_url` that works for a short time without the sign-in. Download it on this computer with the header `Referer: https://www.bilibili.com/`, then give the file's path to `transcript.py`. Bilibili shows the AI captions only to a signed-in user.
 
+**Worked, 2026-12-02.** A session on the user's Windows computer, with the user's Chrome on a Mac, signed in. A 1:53:46 interview.
+
+- yt-dlp on this computer, not signed in, gave the details (title, uploader, date, length, views) but no captions.
+- On the signed-in page, the request above listed seven tracks: `zh-CN`, uploaded by the uploader, and AI tracks (`ai-zh`, `ai-en` and others). The uploader's track is checked by a person, so it is better than the AI track.
+- The browser tool hid the `auth_key` part of each `subtitle_url`. The uploader's track downloaded without it from `https://i0.hdslb.com/bfs/subtitle/<file>.json`; the same path on aisubtitle.hdslb.com got 403. Its length matched the video. Not tried: an `ai-zh` path without `auth_key` on i0.hdslb.com.
+
 ## Douyin
 
 **Failed, 2026-12-01, from a cloud session.** yt-dlp got 403, also with fresh guest cookies and a browser's user agent. A headless browser that was not signed in got a captcha, and the page then moved to its feed and loaded a sound effect clip. Not tried: yt-dlp from the user's own computer, with the cookies of a signed-in browser.
