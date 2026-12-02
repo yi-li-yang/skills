@@ -328,10 +328,12 @@ def speech_to_text(audio, lang):
     """[(start_seconds, text)] from a video or audio file on this computer, with faster-whisper."""
     if not speech_available():
         fail("speech-to-text needs the faster-whisper package. Ask the user before installing it "
-             "(python3 -m pip install --user faster-whisper); otherwise record the video as a pointer.", 5)
+             "(python3 -m pip install --user faster-whisper \"ctranslate2<4.7\"); otherwise record the video "
+             "as a pointer. ctranslate2 4.7 to 4.9 crashed on Windows while loading the model.", 5)
     from faster_whisper import WhisperModel
 
-    model = WhisperModel(SPEECH_MODEL, compute_type="int8")
+    # The CPU, always: with device "auto" a GPU without its full CUDA libraries crashes the process.
+    model = WhisperModel(SPEECH_MODEL, device="cpu", compute_type="int8")
     segments, _ = model.transcribe(str(audio), language=lang)
     return [(round(s.start, 2), " ".join(s.text.split())) for s in segments if s.text.strip()]
 
