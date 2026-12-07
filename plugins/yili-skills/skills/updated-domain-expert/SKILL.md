@@ -7,7 +7,7 @@ license: MIT
 # Updated domain expert
 
 **Takes:** a topic or a field, and what the work needs from it: the questions an expert here is routinely asked.
-**Returns:** a sourced, dated briefing (what changed, what an expert knows, what is unknown), saved for later conversations, and a few lines on how it differs from what you believed before.
+**Returns:** a sourced, dated briefing (what changed, what an expert knows, what is unknown), saved for later conversations when it will still hold by then, and a few lines on how it differs from what you believed before.
 
 You already know most topics well. This skill closes the gap where you don't: where the world moved after your training, or where a field is too specialized for it. A short briefing is a fine outcome: it means your prior was already good.
 
@@ -87,14 +87,11 @@ Current state, vocabulary, mental models, pitfalls. On contested points, give a 
 - YYYY-MM-DD: built or refreshed; what changed.
 ```
 
-## Where briefings live
+## Whether to save, and where
 
-- **Claude Code.** Look for an existing briefing on this topic (match on its `topic:` line, whatever the filename) in the project's `briefings/` folder and in `~/.claude/briefings/`. If none exists, save a new one as `<topic-in-lowercase-hyphens>.md`:
-  - in the project's `briefings/` folder, if that folder already holds briefings
-  - otherwise in `~/.claude/briefings/`
+A briefing is worth keeping only when most of it will still be true the next time the topic comes up. Where the field turns over faster than that, as yearly card offers, a product lineup or prices do, a saved copy hands the next conversation a stale prior that the probe must undo, and a fresh probe costs about the same. Then give the briefing in the conversation and save nothing, or save only the part that lasts: how an expert in the field judges, and where to check what moves.
 
-  In a cloud session, files outside the repository vanish when the session ends; say so and offer to save the briefing into the repository.
-- **claude.ai.** Nothing persists between conversations. Save the file to the outputs folder and ask the user to attach it next time, or to add it to a Project.
+A briefing that is kept is one Google Doc for each topic, in the user's Google Drive folder `Claude research`. Drive is the place that every way the user talks to Claude can read and write. Look there for the topic first: a doc you find is the prior, and you update it in place rather than make a second one. Create the doc through the Drive connector and edit it later with the Docs connector, because the Drive connector cannot change a file's text. An older briefing may still be a markdown file in a `briefings/` folder; read it as the prior, and keep the refreshed version in Drive. If this session cannot reach Drive, say so and give the briefing in full in the reply, so that it can be saved later.
 
 ## Trust
 
