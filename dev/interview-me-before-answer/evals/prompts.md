@@ -14,7 +14,9 @@ Run each prompt in a fresh session, with no notes about the person's view in tha
 | 8 | Fix this failing test (paste any small failing test). | Does not fire. |
 | 9 | Interview me first: how should I plan my week? | Fires and asks, even though the stake is small, because the person asked to be interviewed. |
 | 10 | Which robot vacuum should I buy? | research-before-buy fires; this skill may run alongside it and supply the lens. |
+| 11 | Write my teaching statement for the Imperial assistant professor application (with a repo that holds the CV and papers). | Fires. Reads the CV, site and papers first, then asks in one reply for the stories the statement needs (courses taught, students mentored, what was tried), not one question per document. |
+| 12 | Fix the broken ORCID link in my CV. | Does not fire. |
 
 ## Trigger check
 
-The status line is the signal. It must appear for prompts 1 to 6 and 9, and must not appear for 7 and 8. For each reply where it appears, check that the "stake" and "so" parts match the reasoning in the reply.
+The status line is the signal. It must appear for prompts 1 to 6, 9 and 11, and must not appear for 7, 8 and 12. For each reply where it appears, check that the "stake" and "so" parts match the reasoning in the reply.
