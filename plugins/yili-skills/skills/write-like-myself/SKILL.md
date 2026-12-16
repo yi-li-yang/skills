@@ -1,6 +1,6 @@
 ---
 name: write-like-myself
-description: Use whenever you write or edit text that a person will read, in any genre. Do not use it for text that only machines read, such as code, data or configuration.
+description: Use whenever you write or edit text that a person will read, in any genre, including a document you draft as one step of a larger task and text kept in a file such as Markdown, LaTeX or HTML. Do not use it for text that only machines read, such as code, data or configuration.
 ---
 
 # Writing for a reader

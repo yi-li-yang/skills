@@ -1,7 +1,7 @@
 ---
 name: visual-preference
 description: >-
-  Use when making, styling or restyling how Yili Yang's own projects look: his repos and READMEs, his site, web apps, maps and dashboards, his scientific figures, CV, letters, papers, slides and posters. Also use when another task needs to know how his work should look: colours, type, the mark, or the style of a chart. Not for Woodwell organisation repos or KIMKIM work, which belong to others and keep their own look.
+  Use when making, styling or restyling how Yili Yang's own projects and documents look: a CV, a letter, an application or a paper he will send, and any PDF of his; his slides, posters and scientific figures; his site, repos and READMEs, web apps, maps and dashboards. Also use when another task needs to know how his work should look: colours, type, the mark, or the style of a chart. Not for Woodwell organisation repos or KIMKIM work, which belong to others and keep their own look.
 ---
 
 # How Yili's work looks
@@ -25,7 +25,7 @@ The values live in `tokens.json`. The files that projects use are built from it,
 
 **An existing project.** First look at what it already has, and why. Replace the look that it borrowed or that a tool invented: its typefaces, neutrals, corners, shadows and accent. Keep what carries meaning, such as a score scale that a reader has learned, when it meets the first principle. Change one surface at a time, and check each one in both themes before moving on.
 
-**A figure, a document or a talk.** Use the figure style, the LaTeX style or the slide template. A journal's own rules win over the system in a paper.
+**A figure, a document or a talk.** Use the figure style, the LaTeX style or the slide template. A journal's own rules win over the system in a paper, and an institution's rules, such as page limits or a required template, win in an application.
 
 **Words.** Interface text, labels and README text follow Yili's own way of writing, not a separate voice. For the words, ask *how do my words read?*
 

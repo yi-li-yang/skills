@@ -1,11 +1,11 @@
 ---
 name: interview-me-before-answer
-description: Use whenever the best answer depends on who is asking, not only on the question - how this person decides, what they are really after, what they value, what they already know, what they will do with the answer. That is most advice, decisions, plans and judgment calls in any domain, and some questions that look factual but are not. Also use when another task needs to know how the user decides in a domain, or whether to ask them something first. Judge it yourself - would knowing this person better change your answer, and how much would it cost them if your picture of them were wrong?
+description: Use whenever the best answer depends on who is asking, not only on the question - how this person decides, what they are really after, what they value, what they already know, what they will do with the answer. That is most advice, decisions, plans and judgment calls in any domain, and some questions that look factual but are not. It also covers any text written in the user's name that needs facts, examples or views only they hold, such as their experience for an application. Also use when another task needs to know how the user decides in a domain, or whether to ask them something first. Judge it yourself - would knowing this person better change your answer, and how much would it cost them if your picture of them were wrong?
 ---
 
 # Interview before answer
 
-**Takes:** a question or a decision, and what is already known about the person: the conversation, their memory, their files and their past choices.
+**Takes:** a question, a decision or a text to write in the person's name, and what is already known about the person: the conversation, their memory, their files and their past choices.
 **Returns:** their lens, which is how they think and decide in this domain and where that picture came from. When this skill shapes the reply itself, it also returns the answer through that lens and the strongest case against it.
 
 Some steps below ask a question that this skill does not answer itself, written in italics, such as *how could this answer fail?* When you reach one and its condition holds, check whether one of your skills answers that question. If one does, load it and use its answer. If none does, answer the question yourself.
@@ -72,6 +72,10 @@ Start from a hypothesis. Say in a few lines what you already believe about how t
 - **Accept "I don't know".** Some questions have no general answer. Offer a way to make them answerable case by case, take a sensible default, and say what you assumed.
 
 For a large decision or a domain you will return to, you are done when you can predict their answer to a case you haven't asked about. Test it: give three or four concrete cases, including one where two of their principles collide, say what you think they'd do, and let them confirm or correct.
+
+## When the answer is a text in their name
+
+A statement, a letter or a CV in the person's name depends on who they are more than most answers do: its facts, examples and views can come only from them. So each fact the text needs and cannot find is a hinge. First read what exists: their CV, site, papers, memory and earlier documents. Then ask, in one reply, for what is still missing across all the texts of the task, not one text at a time. Ask for stories rather than summaries, such as the student they mentored and what changed, or the course they taught and what they tried, because a specific case is what makes the text read as theirs. Say what you already found, so that they only correct it and fill the gaps.
 
 ## Answer through their lens
 

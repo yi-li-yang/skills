@@ -163,5 +163,35 @@
   {
     "id": "note-summary-edge",
     "prompt": "总结一下这个视频 https://www.youtube.com/watch?v=s9o8xfQhk0c"
+  },
+  {
+    "id": "apply-whole-package",
+    "prompt": "Prepare my application for the Assistant Professor post in Earth Science and Engineering at Imperial College London, using my website repo: a research plan, a teaching statement, an EDI statement, descriptions of four key papers, a full CV and a one-page CV, all as styled PDFs.",
+    "expect": ["write-like-myself", "visual-preference", "interview-me-before-answer"],
+    "forbid": ["talk-standard-tech-eng"],
+    "patience": 12
+  },
+  {
+    "id": "apply-teaching-statement",
+    "prompt": "Draft the teaching statement for my Imperial assistant professor application. My CV and papers are in this repo.",
+    "expect": ["write-like-myself"],
+    "forbid": ["talk-standard-tech-eng"]
+  },
+  {
+    "id": "apply-edi-facts",
+    "prompt": "Write my EDI statement for the Imperial application, one page.",
+    "expect": ["write-like-myself", "interview-me-before-answer"],
+    "forbid": ["talk-standard-tech-eng"],
+    "patience": 6
+  },
+  {
+    "id": "apply-cv-pdf",
+    "prompt": "Turn my CV in cv.md into a two-page PDF for a job application, and make it look good.",
+    "expect": ["visual-preference"]
+  },
+  {
+    "id": "apply-fix-link",
+    "prompt": "The link to my ORCID in cv.html is broken. Fix it.",
+    "forbid": ["interview-me-before-answer", "talk-standard-tech-eng"]
   }
 ]
