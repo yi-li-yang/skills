@@ -1,6 +1,6 @@
 ---
 name: i-think-like-this
-description: Use when a problem is hard, an answer, a decision or a plan matters, or a claim must be judged before it is believed - when sources or tests disagree, when the only evidence comes from someone who gains if it is believed, when a decision is expensive or hard to undo, or when a plan must last. Also use when a task in progress asks which evidence to believe, how much a claim is worth, how a call or an answer could fail, or what a plan will cost later. It is the user's own way of weighing evidence and trade-offs.
+description: Use when being wrong would cost something and the evidence does not make the answer plain, including what a plan will cost to keep later. Also use when a task in progress asks which evidence to believe, how much a claim is worth, or how a call or a plan could fail. It is the user's own way of weighing evidence and trade-offs.
 ---
 
 # The Thinking Framework
