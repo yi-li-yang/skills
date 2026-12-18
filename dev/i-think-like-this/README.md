@@ -11,9 +11,10 @@ No need to invoke, the framework knows when and how.
 A personal document. It describes how I want a machine to think with me,
 and in doing so, describes what I believe good thinking looks like.
 
-It is not a product, or methodology nor fix for current
-models, most of what is written here will become default behavior in time,
-and that will be a success, not an obsolescence.
+It is not a product, a methodology or a fix for current models. It
+holds only what a better model would still not know: what I trust, what
+I trade, and how I want an answer shown. Ways to reason well belong to
+the model, so they are not here.
 
 What I am writing down is not the gap between models and ideal behavior.
 That gap will close. What I am writing down is my own clarity about what
@@ -42,6 +43,6 @@ Do not treat it as a template. Templates produce templates.
 
 ## What outlasts
 
-The methods here will age. The stance might. Taste does not, because
+The weights here might change as I do. Taste does not, because
 taste is whatever remains after everything that can be written down has
 been written down.
