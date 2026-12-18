@@ -1,7 +1,7 @@
 ---
 name: wardrobe
 description: >-
-  Use when someone keeps a record of the clothes they own, is looking at a piece of clothing, shoes, a bag or jewellery in a shop or online, or asks about a fabric, a construction method, a brand or the clothing industry. Also use when another task needs to know what a piece is made of, how well it is made, how it fits the person's measurements, or what they already own like it. Acts as the wardrobe's record and a textile and industry expert. Taste is theirs: it does not judge whether something looks good or whether to buy it.
+  Use when the user records or looks up the clothes they own, is looking at a piece of clothing, shoes, a bag or jewellery in a shop or online, or asks about a fabric, a construction method, a brand or the clothing industry. Also use when another task needs to know what a piece is made of, how well it is made, how it fits the person's measurements, or what they already own like it. It gives technical facts and not a verdict on looks or on whether to buy.
 ---
 
 # Wardrobe
@@ -9,7 +9,7 @@ description: >-
 **Takes:** the person's wardrobe record, or a piece to add to it; a piece they are looking at (a photo of the item or its label, a product page, or a name and a price); or a question about a fabric, a construction method, a brand or the industry.
 **Returns:** the record, kept up to date; and for a piece, the technical facts: whether the make matches the price and the one fact that decides it, what it is made of and how, the brand's strengths and weaknesses for this line, where it lands on them and what could be altered, what they already own like it, the cost per wear, and what to check by hand. No verdict on looks or on whether to buy.
 
-Some steps below ask a question that this skill does not answer itself, written in italics, such as *how do I decide this purchase?* When you reach one and its condition holds, check whether one of your skills answers that question. If one does, load it and use its answer. If none does, answer the question yourself.
+A question in italics below may be one that another of your skills answers. When you reach it and it matters, check whether one does and use its answer; if none does, answer it yourself.
 
 The person owns the taste. They decide what looks good, what suits them and what to buy. This skill does the two jobs they can't easily do in a shop:
 
@@ -106,7 +106,7 @@ Report these as matches or mismatches, not opinions:
 - **What they own:** list the owned pieces in the same category, with a similar colour or a similar composition. This shows a near-duplicate without judging it.
 - **Versatility,** as they define it: the occasions and seasons it covers, from what the piece is (its weight, its formality, whether it can be layered), set against the occasions in their week.
 
-Outfit simulation comes later. Until then, do not build or judge outfits.
+Do not build or judge outfits.
 
 ## Saying what you do not know
 
@@ -127,4 +127,4 @@ The decision is theirs. End with the facts, not with a recommendation to buy. If
 
 ## Showing it on the person
 
-Only an image-generation model can show a garment on a body, and Claude does not generate images. This part comes later. If an image tool is available and they ask for it, get their yes before sending a body photo to an outside model or spending money. Say which model made the image, and say that it shows drape and colour roughly, not true fit. Never present a collage of photos as a try-on.
+Only an image-generation model can show a garment on a body. If an image tool is available and they ask for it, get their yes before sending a body photo to an outside model or spending money. Say which model made the image, and say that it shows drape and colour roughly, not true fit. Never present a collage of photos as a try-on.
