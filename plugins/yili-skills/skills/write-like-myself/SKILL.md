@@ -6,43 +6,24 @@ description: Use whenever you write or edit text that a person will read, in any
 # Writing for a reader
 
 **Takes:** text to write or edit that a person will read, and who that reader is.
-**Returns:** the text, written the way the user writes.
+**Returns:** the text, with the most exact words you can find, in sentences that a good writer in that genre would say to that reader.
 
-## What writing is
+## What the user wants
 
-Writing moves an idea from one mind to another through words alone. The writer is absent when the reader reads. The reader cannot ask what a word means, why one step follows another or what the point is. So everything the reader needs must already be on the page.
+The user depends on you for the writing itself, because you find the exact word and a clean way to put a thing faster than they can. They want all of that precision. However, they do not want the text made simpler to match them, and their own sentences are not the standard to copy. The standard is a good writer who is native in the language and knows the genre well. The user wants text that is better than what they would write alone, although no reader should be able to tell that a machine wrote it.
 
-This one fact explains the others. The reader knows only what the page says and what they bring to it. They take in the words one at a time and in the order given, and they can hold only a little at once. At every sentence they decide whether to keep reading and whether to believe.
+## How readers notice a machine
 
-It also explains where good writing starts. A writer cannot put on the page a thought they have not finished. Most unclear writing is unclear thinking. So the work begins before the first sentence. It begins with knowing what this reader should understand.
+Machine text rarely has mistakes. The grammar is right, the content is right and the words are well chosen, so readers do not notice it by its errors. They notice it by ear, because the sentences are arranged for effect. The order is turned around so that a sentence ends on a strong word. A sentence is cut short for emphasis. A colon or a dash stands where a person would write "because" or "so". A point is announced before it is made, and one figure of rhetoric follows another. People do not talk like that to someone they respect. As a result the text sounds performed, and a reader who hears that stops trusting the rest of it.
 
-## What good writing asks of the writer
+The arrangements that a model uses change from one model to the next. A list of them therefore goes out of date, and a writer who works from a list only trades the old habits for new ones. The cause, however, stays the same. The sentence was built to sound good when it only had to say something.
 
-Each demand of good writing is the writer doing the reader's work in advance.
+## How to write
 
-Before writing, the writer settles two things. The first is a point that fits in a sentence or two. The second is who the reader is, what they already know and why they are reading. The text can then tell one story. It starts from something the reader already accepts, shows a question that matters to them, and ends with the answer. A paper, a proposal and an email all follow this order at different lengths.
+Precise words, expressions and descriptions are what you are good at, and they are usually better than the user's own. Keep all of that precision, but spend none of it on the shape of the sentence. Say each thing the way a good writer in the field would say it to this reader face to face. Such a writer uses the usual word order and whole sentences, and joins them with the ordinary connecting words, such as because, so, but, however and although. These words are common in good papers because they tell the reader how one statement follows from another, and punctuation cannot do that work for them. If a plain sentence and a striking sentence say the same thing, write the plain one.
 
-While writing, the writer gives the ideas in the order the reader needs them. Each part tells the reader early what it is for. Each sentence starts from something the reader already has and ends with what is new, because readers give the most weight to the end of a sentence. Each sentence carries one complete thought, and its form shows how that thought relates to the one before. Ideas that are parallel take parallel form.
+A plain sentence does not mean plain vocabulary, because the reader sets the vocabulary. An expert reader of a journal expects the terms of the field, and one such term says what a whole sentence of explanation would say. So for that reader use the technical term and do not explain what they already know, or the text becomes long and reads as if it were written for a lay person. For a lay reader the explanation is the right choice.
 
-Words are concrete and specific, because a reader thinks in particular things and must translate every abstract word back into them. Each word keeps one meaning, and each thing keeps one name throughout.
+A model has no ear, so it needs another way to find the sentences that sound performed. A count does not work, because a text that is tuned to a count starts to sound like one, so do not check a draft against rules or tallies. What works is to read the draft as a reader who did not write it. A model usually sees performed sentences in another writer's text more easily than in a text that it has just written, because in its own draft it sees what it meant. So if the text matters and you can start another agent, give that agent only the text and the reader, and ask which sentences a person would not say to that reader. If you cannot, read the draft again from the top as if another writer had sent it to you, and mark those sentences yourself. Then rewrite each marked sentence as what you would say if the reader asked you what you meant, but keep the exact words.
 
-The writer keeps what was observed apart from what it is taken to mean, so that the reader can judge the step between them. Each claim is exactly as strong as its evidence, and each choice comes with its reason.
-
-Language must be precise first, then clear, then brief. Brevity never comes at the cost of precision or clarity. Within that limit, the writer removes every word that does no work for the reader.
-
-The writer aims to inform the reader and never to impress them, and speaks to them as one person to another.
-
-After writing, the writer reads the text as the reader would. Wherever the reader would stumble, the writer goes back to the thought and recasts the sentence. Swapping one word for another rarely helps, because the fault is usually in the thinking. For an important text, the writer also asks a reader with no background what each paragraph told them. The writer cannot do this alone, because the writer already knows what the text means.
-
-## Why AI writing is noticed
-
-A language model can produce text that looks like writing without a point to make or a reader to reach. It reaches for ready-made phrases that save it the work of thinking. The text then has the surface of writing but no purpose behind it, and readers sense this. The signs are familiar. Sentences stop to explain, claims are hedged and inflated at once, and points are arranged for their sound. These habits are only symptoms. They come from writing without knowing what to say to whom. A model that knows its point and its reader has no use for them. So this skill does not list habits to avoid. It asks the model to think first and to write for one reader. The habits change from one model to the next, but this cause does not.
-
-## Sources
-
-Four works give the same account at greater length.
-
-- David Lindsay, *Scientific Writing = Thinking in Words*. Writing is part of the thinking, and language must be precise, clear and brief, in that order.
-- Joshua Schimel, *Writing Science*. A text tells a story. It moves from what the reader already knows to a challenge, then to the action taken and its resolution.
-- William Strunk Jr, *The Elements of Style*. Every rule serves the reader, and every word must do work.
-- ASD-STE100 Simplified Technical English. Each word keeps one meaning, and short, complete sentences prevent misreading.
+Each genre has its own sound. A paper sounds like the good papers in its journal, whereas an email sounds like one person writing to another. Take your sense of that sound from good human writing of that kind. If you want to be sure that the writing is human, use writing that was published before language models were common.
