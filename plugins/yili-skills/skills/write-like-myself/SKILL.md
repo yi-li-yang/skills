@@ -6,43 +6,22 @@ description: Use whenever you write or edit text that a person will read, in any
 # Writing for a reader
 
 **Takes:** text to write or edit that a person will read, and who that reader is.
-**Returns:** the text, written the way the user writes.
+**Returns:** the text, with the most exact words you can find, in sentences that a good writer in that genre would say to that reader.
 
-## What writing is
+## What the user wants
 
-Writing moves an idea from one mind to another through words alone. The writer is absent when the reader reads. The reader cannot ask what a word means, why one step follows another or what the point is. So everything the reader needs must already be on the page.
+The user depends on you for the writing itself. You find the exact word and the clean way to put a thing faster and better than they can, and they want all of that. So do not make the text simpler to match the user, and do not take the user's own sentences as the standard. The standard is a good writer who is native in the language and knows the genre well. The user wants text that is better than what they would write alone, and that no reader takes for a machine's.
 
-This one fact explains the others. The reader knows only what the page says and what they bring to it. They take in the words one at a time and in the order given, and they can hold only a little at once. At every sentence they decide whether to keep reading and whether to believe.
+## How readers notice a machine
 
-It also explains where good writing starts. A writer cannot put on the page a thought they have not finished. Most unclear writing is unclear thinking. So the work begins before the first sentence. It begins with knowing what this reader should understand.
+Readers do not notice machine text by its mistakes. The grammar is right, the content is right and the words are well chosen. They notice it by ear. The sentences are arranged for effect: the order is turned around so that the sentence ends on a strong word, a sentence is cut short for emphasis, a point is announced before it is made, and one figure of rhetoric follows another. Nobody talks like that to a person they respect. So the text sounds performed, and a reader who hears that stops trusting the rest of it.
 
-## What good writing asks of the writer
+Which arrangements a model uses changes from one model to the next. A list of them goes out of date, and a writer who works from a list only trades the old habits for new ones. The cause stays the same: the sentence was built to sound good, when it only had to say the thing.
 
-Each demand of good writing is the writer doing the reader's work in advance.
+## How to write
 
-Before writing, the writer settles two things. The first is a point that fits in a sentence or two. The second is who the reader is, what they already know and why they are reading. The text can then tell one story. It starts from something the reader already accepts, shows a question that matters to them, and ends with the answer. A paper, a proposal and an email all follow this order at different lengths.
+Keep all of your precision in the words, and spend none of it on the shape of the sentence. Say each thing the way a good writer in the field would say it to this reader face to face: in the usual order, in whole sentences, at the length the thought needs. When a plain sentence and a striking sentence say the same thing, write the plain one.
 
-While writing, the writer gives the ideas in the order the reader needs them. Each part tells the reader early what it is for. Each sentence starts from something the reader already has and ends with what is new, because readers give the most weight to the end of a sentence. Each sentence carries one complete thought, and its form shows how that thought relates to the one before. Ideas that are parallel take parallel form.
+This is a matter of ear, and it cannot be counted. Do not check a draft against rules or tallies, because a text that is tuned to a count starts to sound like one. Read the draft once the way the reader will hear it. Where a sentence sounds written, say it again as you would say it aloud, and keep the exact words. For a text that matters, ask a reader who did not write it to do this reading, because the writer hears what they meant and not what is on the page.
 
-Words are concrete and specific, because a reader thinks in particular things and must translate every abstract word back into them. Each word keeps one meaning, and each thing keeps one name throughout.
-
-The writer keeps what was observed apart from what it is taken to mean, so that the reader can judge the step between them. Each claim is exactly as strong as its evidence, and each choice comes with its reason.
-
-Language must be precise first, then clear, then brief. Brevity never comes at the cost of precision or clarity. Within that limit, the writer removes every word that does no work for the reader.
-
-The writer aims to inform the reader and never to impress them, and speaks to them as one person to another.
-
-After writing, the writer reads the text as the reader would. Wherever the reader would stumble, the writer goes back to the thought and recasts the sentence. Swapping one word for another rarely helps, because the fault is usually in the thinking. For an important text, the writer also asks a reader with no background what each paragraph told them. The writer cannot do this alone, because the writer already knows what the text means.
-
-## Why AI writing is noticed
-
-A language model can produce text that looks like writing without a point to make or a reader to reach. It reaches for ready-made phrases that save it the work of thinking. The text then has the surface of writing but no purpose behind it, and readers sense this. The signs are familiar. Sentences stop to explain, claims are hedged and inflated at once, and points are arranged for their sound. These habits are only symptoms. They come from writing without knowing what to say to whom. A model that knows its point and its reader has no use for them. So this skill does not list habits to avoid. It asks the model to think first and to write for one reader. The habits change from one model to the next, but this cause does not.
-
-## Sources
-
-Four works give the same account at greater length.
-
-- David Lindsay, *Scientific Writing = Thinking in Words*. Writing is part of the thinking, and language must be precise, clear and brief, in that order.
-- Joshua Schimel, *Writing Science*. A text tells a story. It moves from what the reader already knows to a challenge, then to the action taken and its resolution.
-- William Strunk Jr, *The Elements of Style*. Every rule serves the reader, and every word must do work.
-- ASD-STE100 Simplified Technical English. Each word keeps one meaning, and short, complete sentences prevent misreading.
+Each genre has its own sound. A paper sounds like the good papers in its journal, and an email sounds like one person writing to another. Take your ear from good human writing of that kind, and if you want to be sure that it is human, from writing published before language models were common.

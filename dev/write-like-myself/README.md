@@ -4,9 +4,11 @@ This skill helps AI agents write text that I would sign as my own. The aim is th
 
 ## How it works
 
-Readers notice machine writing because the text has no point to make and no reader in mind. Without a point or a reader, a model falls back on ready-made phrases and familiar habits, and readers soon learn to spot them. A list of habits to avoid treats only these symptoms, and the habits change from one model to the next. So the skill is not a list of rules. It explains what writing is and what good writing asks of the writer. An agent that settles its point and its reader before it writes has no use for these habits.
+Machine text is not caught by its mistakes. Its grammar, content and words are right. It is caught by ear: the sentences are arranged for effect, and no person talks like that. Which arrangements a model uses changes from one model to the next, so the skill holds no list of them. It tells the agent to keep its precision in the words, to say each thing the way a good native writer in the genre would say it face to face, and to read the draft by ear before it sends it.
 
-The skill draws on four works. These are David Lindsay's *Scientific Writing = Thinking in Words*, Joshua Schimel's *Writing Science*, William Strunk Jr's *The Elements of Style* and the ASD-STE100 standard for Simplified Technical English. It holds nothing specific to me or my field, so anyone can use it.
+The standard is a good native writer in the genre, not my own sentences. I want text that is better than mine and that no reader takes for a machine's. The skill is judged by reading, not by a count, because a text that is tuned to a count starts to sound like one.
+
+Until version 2.18.0 the skill explained what good writing asks of a writer, from Lindsay, Schimel, Strunk and ASD-STE100. A capable model already writes by those principles, and the text still sounded like a machine.
 
 ## Install
 
@@ -27,7 +29,7 @@ For another agent, give it the file [SKILL.md](../../plugins/yili-skills/skills/
 
 ## Testing
 
-I tested the skill on eight writing tasks, two each from papers, letters, web text and everyday email. Each task was written twice, once with the skill and once with the writing rules my agents followed before. I read the sixteen texts unlabelled and in a shuffled order, and I would use all sixteen without changes. I then compared the two texts for each task side by side. I preferred the skill's text in three pairs and the old rules' text in four, and I could not choose in one. The agent chose to read the skill in all eight runs where it was installed.
+This test was of the earlier version. I tested the skill on eight writing tasks, two each from papers, letters, web text and everyday email. Each task was written twice, once with the skill and once with the writing rules my agents followed before. I read the sixteen texts unlabelled and in a shuffled order, and I would use all sixteen without changes. I then compared the two texts for each task side by side. I preferred the skill's text in three pairs and the old rules' text in four, and I could not choose in one. The agent chose to read the skill in all eight runs where it was installed.
 
 The tools folder holds the scripts for these tests and a guard that keeps private material out of this repository. The scripts read texts that stay on my computer, so they will not run elsewhere.
 
