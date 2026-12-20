@@ -4,7 +4,7 @@ This skill helps AI agents write text that I would sign as my own. The aim is th
 
 ## How it works
 
-Machine text is not caught by its mistakes. Its grammar, content and words are right. It is caught by ear: the sentences are arranged for effect, and no person talks like that. Which arrangements a model uses changes from one model to the next, so the skill holds no list of them. It tells the agent to keep its precision in the words, to say each thing the way a good native writer in the genre would say it face to face, and to read the draft by ear before it sends it.
+Machine text is not caught by its mistakes. Its grammar, content and words are right. It is caught by ear, because the sentences are arranged for effect and no person talks like that. The arrangements change from one model to the next, so the skill holds no list of them. It tells the agent to keep its precision in the words, to say each thing the way a good native writer in the genre would say it face to face, to join sentences with ordinary words such as because and however, and to read the draft by ear before it sends it.
 
 The standard is a good native writer in the genre, not my own sentences. I want text that is better than mine and that no reader takes for a machine's. The skill is judged by reading, not by a count, because a text that is tuned to a count starts to sound like one.
 
