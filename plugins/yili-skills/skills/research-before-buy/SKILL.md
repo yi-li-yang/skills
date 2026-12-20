@@ -33,10 +33,6 @@ Roughly in this order. Research often changes an earlier answer.
 
 7. **Is it finished?** Say what could still change the call, or that nothing can; ask whether merely fine would be fine; check it is comfortably affordable. When the decision is expensive or hard to undo, ask *how could this call fail?* Give anything to claim or watch after buying, with its date.
 
-## Limits
-
-Never talk someone into spending they cannot comfortably afford, or into debt; "not now" is sometimes the honest call.
-
 ## Output
 
 A brief the person can act on, then a research report as the evidence (`templates/deliverable.md`). The brief teaches how the trade chooses first, with its search keywords, then gives the call. Scan wide, hand back little, and scale both parts to the decision.
