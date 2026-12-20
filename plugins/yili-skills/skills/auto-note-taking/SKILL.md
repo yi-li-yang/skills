@@ -1,7 +1,7 @@
 ---
 name: auto-note-taking
 description: >-
-  Use when the user wants the core of a piece of material taken in and kept as a note for later: a video, a podcast, an interview, a talk, an article or a thread, in any words and any language, including a link they watched only part of. Also use when an answer, a judgment or an analysis may depend on what the user has kept from material they found worth hearing, or when a task in progress asks which voices or material the user has kept on a subject: those notes are in a library that this skill knows how to find and read. Not for a one-off question about what some material says when nothing is to be kept.
+  Use when the user wants the core of a piece of material taken in and kept as a note for later: a video, a podcast, an interview, a talk, an article or a thread, including a link they watched only part of. Also use when an answer, a judgment or an analysis may depend on what the user has kept from material they found worth hearing, or when a task in progress asks which voices or material the user has kept on a subject: those notes are in a library that this skill knows how to find and read. Not for a one-off question about what some material says when nothing is to be kept.
 ---
 
 # Auto note-taking
@@ -23,7 +23,7 @@ The library is one folder in the user's Google Drive, `Claude library`. Drive is
 - `notes/`: one file for each piece of material.
 - `voices/`: one Google Doc for each speaker who comes back, with their recurring views, their blind spots, and their dated predictions with how each one turned out.
 
-Keep these names. Every channel finds the library by them. Create files through the Drive connector, because it can rename, move or trash only the files it created. Drive cannot change a file's text, so what changes is in a form that another connector edits in place: add a note's row to `index` with the Sheets connector, and edit a voice page with the Docs connector. If this session cannot write a row or a page, give it in the reply so that it can be added later. If this session has no Drive, say so, and give the note in full in the reply.
+Keep these names. Every channel finds the library by them. What changes is kept in a form that can be edited in place: `index` is a Sheet, so a note's row is added to it, and a voice page is a Doc. If this session cannot write a row or a page, give it in the reply so that it can be added later. If this session has no Drive, say so, and give the note in full in the reply.
 
 The library keeps notes only, never the video, the audio or the transcript. Each claim carries its link and its timestamp, so the source is one click away, and the library stays small to store and cheap to read.
 
@@ -39,9 +39,7 @@ Write the note in the language of the material, because each translation can cha
 
 Say who is speaking with signals, not a verdict: how they earn, what they sell, and what they hold, if they say. When a claim is worth only what its source is worth, ask *how much is this claim worth?* Mark a fact that can be checked and that an answer could turn on. Check it when it is used, not now, because facts are read when they matter.
 
-The library holds what the user chose to keep, and they cannot choose before they see the note. So show them the whole note first, and save it only when they say to keep it. They may change it or drop it; make their changes before you save, because a saved note is not changed afterwards. What the speaker said then is the only fair test of the voice. When the note is saved, add its row to `index`. When a speaker comes back, write or update their page in `voices/`. The voice page changes; the notes do not.
-
-Tell the user where the saved note is.
+The library holds what the user chose to keep, and they cannot choose before they see the note. So show them the whole note first, and save it only when they say to keep it. They may change it or drop it; make their changes before you save, because a saved note is not changed afterwards. What the speaker said then is the only fair test of the voice. When the note is saved, add its row to `index`. When a speaker comes back, write or update their page in `voices/`. The voice page changes; the notes do not. Tell the user where the saved note is.
 
 ## Using the library
 
@@ -50,5 +48,3 @@ When an answer may depend on what the user kept, search the library for the subj
 Use each kept claim as one voice: name the speaker and the date, and give the link and the timestamp. Set it next to the voices that disagree, and say where the evidence settles it. Before an answer turns on a fact from a note, read that fact in a primary source. If nothing in the library bears on the question, do not mention the library.
 
 When a dated prediction in a note has come due, record on the speaker's voice page what happened. Over the years, the voice pages show which voices were worth hearing.
-
-When `index` grows too long to read cheaply, read only the columns that the question needs, such as the speakers, the subjects and the projects.

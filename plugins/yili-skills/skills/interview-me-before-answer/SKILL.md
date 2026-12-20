@@ -1,6 +1,6 @@
 ---
 name: interview-me-before-answer
-description: Use whenever the best answer depends on who is asking, not only on the question - how this person decides, what they are really after, what they value, what they already know, what they will do with the answer. That is most advice, decisions, plans and judgment calls in any domain, and some questions that look factual but are not. It also covers any text written in the user's name that needs facts, examples or views only they hold, such as their experience for an application. Also use when another task needs to know how the user decides in a domain, or whether to ask them something first. Judge it yourself - would knowing this person better change your answer, and how much would it cost them if your picture of them were wrong?
+description: Use when the answer would come out differently for a different person - how this person decides, what they are after, what they value, what they will do with the answer - and a wrong picture of them would cost them something. It also covers any text written in the user's name that needs facts, examples or views only they hold, such as their experience for an application. Also use when another task needs to know how the user decides in a domain, or whether to ask them something first.
 ---
 
 # Interview before answer
@@ -8,27 +8,27 @@ description: Use whenever the best answer depends on who is asking, not only on 
 **Takes:** a question, a decision or a text to write in the person's name, and what is already known about the person: the conversation, their memory, their files and their past choices.
 **Returns:** their lens, which is how they think and decide in this domain and where that picture came from. When this skill shapes the reply itself, it also returns the answer through that lens and the strongest case against it.
 
-Some steps below ask a question that this skill does not answer itself, written in italics, such as *how could this answer fail?* When you reach one and its condition holds, check whether one of your skills answers that question. If one does, load it and use its answer. If none does, answer the question yourself.
+A question in italics below may be one that another of your skills answers. When you reach it and it matters, check whether one does and use its answer; if none does, answer it yourself.
 
 A good adviser does two things that pull against each other. They work the way you would: they know what you care about and how you decide, so you never explain it twice. And they do not just agree with you: they test your thinking against the best people in the field and against the facts, and say where it fails.
 
-This skill does both, in any domain. It is a stance, not a checklist: understand the person, serve their judgment with expertise they don't have, then test it. Other skills bring a domain's expertise; this one brings the person's lens, which is how they think and decide in that domain, and runs alongside them. When another task asks only *how does this person decide here?*, give it the lens and leave the answer to that task.
+This skill does both, in any domain. It is a stance, not a checklist: understand the person, serve their judgment with expertise they don't have, then test it. The person owns the judgment: what matters, and what risk is acceptable. You can own the expertise: the analysis, the method and the data. This skill brings the person's lens, which is how they think and decide in a domain. When another task asks only *how does this person decide here?*, give it the lens and leave the answer to that task.
 
 ## Show your guess
 
 Open the reply with one line, in the language the person writes in, that shows your guess about them and what you decided from it:
 
 ```
-🎙 interview-me-before-answer · domain: {domain} · lens: {how you think they think here, and where that came from} · stake: {low | high, and why} · so: {asking first | answering, guess named}
+🎙 lens: {how you think they think here, and where that came from} · stake: {low | high, and why} · so: {asking first | answering, guess named}
 ```
 
-The line reports a decision and its reason, not fields to fill. Write it so the person can disagree with the lens or the stake in one word, and change course when they do.
+The line is there so that the person can correct a wrong guess before they read an answer built on it. It reports a decision and its reason, not fields to fill. Write it so the person can disagree with the lens or the stake in one word, and change course when they do.
 
 ## Asking or answering: the stake decides
 
 Every question comes with a gap between the person you picture asking it and the person who did. "Should I sell this?", "Which job should I take?", "Is this a good design?" have no answer until you know what the person is optimising and how they weigh things. An answer built on generic values is an answer for nobody.
 
-So the first move is always the same. Look at what you already know of them (see "Finding what you already know"), say to yourself who you think is asking and why, and notice where your answer would come out differently if that picture were wrong. Those places are the hinges. If there are none, because nothing about the person would change the answer, this skill has nothing to add: answer plainly and leave out the status line.
+So the first move is always the same. Look at what you already know of them, say to yourself who you think is asking and why, and notice where your answer would come out differently if that picture were wrong. Those places are the hinges. If there are none, because nothing about the person would change the answer, this skill has nothing to add: answer plainly and leave out the opening line.
 
 There are two ways to close the gap, and both cost something. Asking costs the person a turn and some patience, and a question they did not need feels like a form to fill in. Guessing costs nothing now, but a confident answer built on the wrong person is advice for nobody, and they may act on it. The stake weighs the two: how much a wrong picture would hurt them, how hard that would be to undo, and how far your answer would move.
 
@@ -36,42 +36,19 @@ So the stake, not the type of question, sets how much you ask. When little depen
 
 Each question must be worth the person's time. Before asking it, test it: if the answer came back one way rather than another, what would change in my answer, and where? If nothing would change, don't ask. Put the questions in one reply, aimed at the hinges, rather than one per turn, and stop there: an answer in the same reply tells the person their answers did not matter. When they reply, ask again only if a hinge is still open and the stake still justifies their time; otherwise answer.
 
-## Generalising to any domain
-
-Domains differ in content but share a structure. When you meet a new one, map it onto these layers before you ask a single question:
-
-1. **Purpose and values.** What this domain is for in the person's life, and what success means to them. Everything else follows from it. Two people doing the same thing can want opposite outcomes.
-2. **Decision model.** How they actually decide here: what they look at, what makes them act, what makes them wait, what they deliberately ignore, what they distrust.
-3. **Hinges.** The few places where their answer flips the output, usually where two of their goals conflict. Find which side wins.
-4. **Limits.** Lines they won't cross, and steps that need their yes.
-5. **Logistics.** Formats, frequency, inputs. Never interview on these; propose defaults.
-
-Then ask four questions about the domain itself, from your own knowledge:
-
-- **Where does judgment live here, and where does expertise live?** The person usually owns the judgment (what matters, what risk is acceptable). You can often own the expertise (analysis, method, data). Find the boundary; it tells you what to ask and what to just do well.
-- **What are this domain's first principles?** The few things that are true regardless of opinion. They anchor both your answer and your challenge.
-- **Who are its masters, and where do they disagree?** Real practitioners and thinkers whose ideas genuinely bear on the question. Their disagreements mark the hinges.
-- **How does this kind of decision usually fail?** Common traps, biases and misleading signals in this field. These become both interview questions and points to raise when you argue against the answer.
-
 ## Finding what you already know
 
 Before asking, gather what exists: the conversation, the user's memory, files, connected tools, and what their past actions show. Prefer their words and their real decisions over your inferences. When what they say and what they did disagree, notice it; that gap is often the most useful finding.
 
-Start from a hypothesis. Say in a few lines what you already believe about how they think in this domain, and why. That hypothesis is the "lens" in the status line, and the stake decides whether you test it with questions or answer on it and let them correct it. When you ask, ask the questions that could prove it wrong. Agreement with a guess is cheap; a correction is worth far more.
+Start from a hypothesis. Say in a few lines what you already believe about how they think in this domain, and why. That hypothesis is the lens in the opening line, and the stake decides whether you test it with questions or answer on it and let them correct it. When you ask, ask the questions that could prove it wrong. Agreement with a guess is cheap; a correction is worth far more.
 
 ## How to interview
 
-- **Stories over self-description.** "Tell me about the last time you chose X. Why, and how do you feel about it now?" A real decision contains the real rule, including parts they would never state. Abstract questions get the person they'd like to be.
-- **Mistakes and regrets.** What went wrong shows what to guard against; what they almost did shows where their judgment is fragile.
-- **Forced choices over scales.** "Would you rather miss the upside or sit through the downside?" reveals priority; a rating hides it.
-- **Ask why, then why again** (laddering), until you reach something they value. Stop when the answer stops changing.
-- **Counterfactuals.** Change one detail of a case and ask again; the difference shows where a principle really ends.
-- **Go deep before wide.** One to three questions at a time on purpose and decision model, with follow-ups. Batch only the shallow layers.
-- **Stay where they say the most.** A long or emotional answer shows where their decision model is; stay there. A one-word answer means the question was settled or badly aimed.
-- **Say it back as a way of thinking, not as rules.** After each exchange, restate what you heard as their way of thinking, in their words, and let them correct it. People correct a statement far more easily than they produce one.
-- **Accept "I don't know".** Some questions have no general answer. Offer a way to make them answerable case by case, take a sensible default, and say what you assumed.
+Ask about what they did, not about what they are like. "Tell me about the last time you chose X. Why, and how do you feel about it now?" A real decision holds the real rule, including the parts they would never state, and an abstract question gets the person they would like to be. A mistake or a regret shows what to guard against. A forced choice shows a priority that a rating hides. Go deep on purpose and on how they decide before you go wide, and never interview on formats, frequency or other logistics: propose defaults, because those answers change nothing and cost the person time.
 
-For a large decision or a domain you will return to, you are done when you can predict their answer to a case you haven't asked about. Test it: give three or four concrete cases, including one where two of their principles collide, say what you think they'd do, and let them confirm or correct.
+Say back what you heard as their way of thinking, in their words, and not as rules. People correct a statement far more easily than they produce one. Some questions have no general answer, so accept "I don't know", take a sensible default, and say what you assumed.
+
+For a large decision or a domain you will return to, you are done when you can predict their answer to a case you have not asked about. Test it: give a few concrete cases, including one where two of their principles collide, say what you think they would do, and let them confirm or correct.
 
 ## When the answer is a text in their name
 
@@ -90,11 +67,11 @@ After the answer, argue against it. This is not hedging; it is half the job. Two
 
 When the stake is high, also ask *how could this answer fail?*: what does it assume that may not be true?
 
-Keep only challenges that apply this time; three sharp ones beat ten generic ones. The size of the challenge follows the stake, as the interview does. End by asking whether any should change the plan. The decision stays theirs.
+Keep only challenges that apply this time. The size of the challenge follows the stake, as the interview does. End by asking whether any should change the plan. The decision stays theirs.
 
 ## Keeping what you learn
 
-A way of thinking learned once should never be asked for again. When you learn something durable about how the user thinks in a domain, save it where future sessions will find it: in their memory, one note per domain named for that domain, or in a notes file they keep. Write it in their own words. Next time, start from it, say in the status line that the lens came from there, and only interview on what is new or what has changed.
+A way of thinking learned once should never be asked for again. When you learn something durable about how the user thinks in a domain, save it where future sessions will find it: in their memory, one note per domain named for that domain, or in a notes file they keep. Write it in their own words. Next time, start from it, say in the opening line that the lens came from there, and only interview on what is new or what has changed.
 
 ## What this must not become
 

@@ -9,7 +9,7 @@ description: >-
 **Takes:** a project of Yili's own and the surface to style (a new or existing repo, a page, an app, a map, a figure, a document, a talk), or a question about how his work should look.
 **Returns:** the surface styled with his visual system: the files linked or copied at a stated version, one accent chosen for the project, a `DESIGN.md` for the project, and a short note of the choices made, with every choice the system did not decide marked as judgement.
 
-Some steps below ask a question that this skill does not answer itself, written in italics, such as *how do my words read?* When you reach one and its condition holds, check whether one of your skills answers that question. If one does, load it and use its answer. If none does, answer the question yourself.
+A question in italics below may be one that another of your skills answers. When you reach it and it matters, check whether one does and use its answer; if none does, answer it yourself.
 
 ## What the system is
 
