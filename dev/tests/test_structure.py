@@ -1,6 +1,6 @@
 """Check the shape of the installed skills, so that a rename or a stray reference fails before a commit.
 
-The skills find each other by the question each one answers, never by name (see CLAUDE.md). A skill that
+The skills find each other by the question each one answers, never by name (see AGENTS.md). A skill that
 names another skill is wired to it: a rename or a removal then breaks it, and a second skill that answers the
 same question is never found. These tests keep the wiring out, and check what a skill needs to load at all.
 
