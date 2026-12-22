@@ -1,4 +1,4 @@
-Before you start, read master-instruction.md and environment.md at the root of Yili's master-control repository on GitHub and follow them. If you cannot reach GitHub, read the Google Drive file 1XxMKJD_QKcI6UYPZy1EoH4LLUlEGodF5cjvwe4Tk7no instead. If you can reach neither, tell Yili before doing anything else.
+Before you start, read master-instruction.md and environment.md from Yili's master-control repository and follow them. Use the first way that works: (1) the mc_get_file tool of Yili's connector (yili-mcp-connector); (2) the repository yi-li-yang/master-control on GitHub, with git or the GitHub API, never a browser; (3) the Google Drive file 1XxMKJD_QKcI6UYPZy1EoH4LLUlEGodF5cjvwe4Tk7no. If none works, tell Yili before doing anything else.
 
 # skills
 
