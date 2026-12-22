@@ -14,7 +14,6 @@ Each skill answers one question about how I think, and no two skills answer the 
 
 | Skill | The question it answers | Fires when |
 | --- | --- | --- |
-| [i-think-like-this](plugins/yili-skills/skills/i-think-like-this/SKILL.md) | How do I reason, and how do I judge what is true, including what I am told? | A hard problem, an answer that matters, a claim to judge before believing it, or a decision that could fail. |
 | [interview-me-before-answer](plugins/yili-skills/skills/interview-me-before-answer/SKILL.md) | Who is asking, and how do they decide? | A question, decision or task where my own judgment matters. Not for facts or lookups. |
 | [updated-domain-expert](plugins/yili-skills/skills/updated-domain-expert/SKILL.md) | What does an expert in this field know now? Saves a sourced, dated briefing. | Working on something that has moved since training, or `/yili-skills:updated-domain-expert <topic>`. |
 | [digest-distill-information](plugins/yili-skills/skills/digest-distill-information/SKILL.md) | What does the actual material say and show: review videos, owner posts and photos, comment threads, reports, pages that need a browser, in any language? | An answer depends on real material that a search snippet cannot hold. |
@@ -89,6 +88,8 @@ dev/routing/                        routing eval: does each need find its skill?
 ## History
 
 Each skill began in its own repository, and its full history was imported under `dev/<skill>/`: [prompt-to-think](https://github.com/yi-li-yang/prompt-to-think) (now `i-think-like-this`), [write-like-myself](https://github.com/yi-li-yang/write-like-myself), [deep-research](https://github.com/yi-li-yang/deep-research) (later `expertise`, now `updated-domain-expert`) and [research-before-buy](https://github.com/yi-li-yang/research-before-buy). Those repositories now point here and are no longer updated.
+
+In version 2.20.0, `i-think-like-this` was removed. How I weigh evidence and trade-offs is not a question about one part of my life, so it now lives in the instructions I give every agent, not in a skill. Its history stays under `dev/` in this repository's git history.
 
 ## Licence
 

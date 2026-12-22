@@ -6,7 +6,7 @@ end (or to its budget), so an eval can see what happens later: which skills load
 session and inside subagents, what each subagent was asked, and what the final answer was.
 
     python dev/routing/session.py "Which kettle should I buy?" --out run.json
-    python dev/routing/session.py "..." --without i-think-like-this         # as if that skill were missing
+    python dev/routing/session.py "..." --without interview-me-before-answer # as if that skill were missing
     python dev/routing/session.py "..." --rename digest-distill-information=read-any-material
     python dev/routing/session.py "..." --disallow Agent                      # no subagents, as on claude.ai
     python dev/routing/session.py "..." --swap research-before-buy/references/source-weighting.md=old.md
