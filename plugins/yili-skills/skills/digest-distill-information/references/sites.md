@@ -28,3 +28,14 @@ What was seen when items were read on some sites. Each entry was seen once, with
 **Failed on every way to the audio, 2026-12-02.** One video (6:54, a finance explainer with its words burned into the picture). Without cookies, the share page `iesdouyin.com/share/video/<id>/` loaded but held no data about the video. yt-dlp could not read the cookies of Chrome or Edge on Windows (DPAPI error). In the user's Chrome on a Mac the page played, the video element was a `blob:`, and the browser tool refused to return the addresses of its media ("Cookie/query string data"). Searches for the title found no copy on Bilibili and one on YouTube from another account, of the same length, but its audio was silent.
 
 **Worked, same video, 2026-12-02.** The words were only in the picture. Another session read them from the page in the user's Chrome: about 200 captures of the subtitle strip, one every 2 seconds. The result was complete, and it cost many times what a transcript costs. `frames.py` also read the silent YouTube copy, and the subtitles were readable at 480 pixels wide.
+
+## Xiaohongshu (rednote)
+
+**Failed, 2026-12-26.** In the user's Chrome, on a Mac and on a Windows computer, a search on `xiaohongshu.com` showed a sign-in window in place of the results. On the Windows computer the user was signed in, but on `rednote.com`: `xiaohongshu.com/explore` redirected there, and the search page did not.
+
+**Worked, 2026-12-26.** The user's Chrome on Windows, signed in on `rednote.com`, with three image posts opened from the search page `https://www.rednote.com/search_result?keyword=<words>`. The page holds the open post as data: `window.__INITIAL_STATE__.note.noteDetailMap`, unwrapped with `_rawValue`, under the id that ends the address. `note` has the title, the text (`desc`), the dates and `imageList`; `comments.list` has the comments with their replies. A script that returned only these gave about 3,200 characters for the three posts. The full page tree was about 30,000 to 38,000 characters for each post (one was read, two were estimated), because it also holds the search results behind the post. It was not faster, because loading the page takes most of the time.
+
+- The browser tool's page text worked on the search page. On an open post it returned a single comment, without the post itself, three times out of three.
+- The browser tool cuts a string at 1,000 characters, so the script returned a list of short strings.
+- The data does not hold what the pictures show. In two of the three posts, the daily meter readings and the month's total were only in a picture. A screenshot of the open post showed the first picture well enough to read; the arrow on it leads to the others.
+- Only the first ten comments or fewer were loaded, each with one reply, of up to 192. The rest needs scrolling, which was not tried.
